@@ -1,0 +1,8 @@
+// ip-endpoint-pivot | XDR | DeviceNetworkEvents
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Inspect initiating process and connection event; no automatic attribution.
+let ip = "<IP_ADDRESS>";
+DeviceNetworkEvents
+| where Timestamp > ago(7d) and RemoteIP == ip
+| project Timestamp, DeviceId, DeviceName, RemoteIP, RemotePort, RemoteUrl, ActionType, InitiatingProcessFileName
+| order by Timestamp asc

@@ -1,0 +1,8 @@
+// ip-signin-pivot | Sentinel | SigninLogs
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Assess sign-in result, application and policy context for the IP.
+let ip = "<IP_ADDRESS>";
+SigninLogs
+| where TimeGenerated > ago(7d) and IPAddress == ip
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, ResultType, ConditionalAccessStatus, CorrelationId
+| order by TimeGenerated asc

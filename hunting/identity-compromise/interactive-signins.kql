@@ -1,0 +1,8 @@
+// interactive-signins | Sentinel | SigninLogs
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// ResultType 0 indicates sign-in success, not proof of downstream resource use.
+let target = "<USER_UPN>";
+SigninLogs
+| where TimeGenerated > ago(7d) and UserPrincipalName =~ target
+| project TimeGenerated, UserPrincipalName, IPAddress, Location, AppDisplayName, ResultType, ConditionalAccessStatus, RiskLevelDuringSignIn, RiskState, CorrelationId, DeviceDetail
+| order by TimeGenerated asc

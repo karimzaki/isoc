@@ -1,20 +1,31 @@
-# Integrated Security Operations
+# Integrated Security Operations (iSOC)
 
-Private Microsoft security engineering knowledge repository for reusable, sanitized resources.
+Private, reusable Microsoft Security investigation library. No customer data, actual identities, device names, tenant IDs, indicators, or incident evidence are stored. All input values are placeholders.
 
-## Repository structure
+## Investigation catalog
 
-| Directory | Purpose |
-|---|---|
-| [incident-response/](incident-response/) | Incident investigation and response playbooks |
-| [hunting/](hunting/) | Cross-platform threat hunting queries |
-| [detections/](detections/) | Detection use cases and tuning documentation |
-| [reporting/](reporting/) | Sanitized SOC reporting and evidence templates |
+| Runbook | Initial priority (adjust to impact) | Queries |
+|---|---|---|
+| [Lateral movement — RDP, SMB and remote logons](incident-response/lateral-movement/README.md) | High | [KQL](hunting/lateral-movement/README.md) |
+| [Ransomware and destructive activity](incident-response/ransomware/README.md) | Critical | [KQL](hunting/ransomware/README.md) |
+| [Malware, suspicious file and execution](incident-response/malware/README.md) | High | [KQL](hunting/malware/README.md) |
+| [Phishing, malicious links and attachments](incident-response/phishing-email/README.md) | High | [KQL](hunting/phishing-email/README.md) |
+| [Password spray and brute force](incident-response/password-spray-brute-force/README.md) | High | [KQL](hunting/password-spray-brute-force/README.md) |
+| [Compromised identity, risky sign-in and impossible travel](incident-response/identity-compromise/README.md) | High | [KQL](hunting/identity-compromise/README.md) |
+| [Suspicious downloads, uploads and cloud exfiltration](incident-response/data-exfiltration/README.md) | High | [KQL](hunting/data-exfiltration/README.md) |
+| [Privileged changes and abnormal password resets](incident-response/privilege-password-changes/README.md) | High | [KQL](hunting/privilege-password-changes/README.md) |
+| [Malicious IP and threat-intelligence correlation](incident-response/ioc-threat-intelligence/README.md) | Medium to high | [KQL](hunting/ioc-threat-intelligence/README.md) |
+| [Persistence and suspicious configuration changes](incident-response/persistence/README.md) | High | [KQL](hunting/persistence/README.md) |
+| [Command and control and suspicious outbound connections](incident-response/command-and-control/README.md) | High | [KQL](hunting/command-and-control/README.md) |
+| [Business email compromise and mailbox abuse](incident-response/business-email-compromise/README.md) | High | [KQL](hunting/business-email-compromise/README.md) |
+| [Domain controller attacks and suspicious directory replication](incident-response/directory-replication/README.md) | Critical | [KQL](hunting/directory-replication/README.md) |
+| [False positives, benign activity and detection tuning](incident-response/false-positive-and-tuning/README.md) | As assigned | [KQL](hunting/false-positive-and-tuning/README.md) |
 
-## Contribution and security standards
+## Operational standards
 
-- Never commit credentials, secrets, personal data, customer names or live tenant identifiers.
-- Use sanitized samples and document prerequisites, permissions, supported versions and expected results.
-- Test changes in a non-production environment; document validation, exceptions and rollback where applicable.
-- Review changes and verify product guidance against [Microsoft Learn](https://learn.microsoft.com/defender-xdr/).
-- Treat examples as draft until tested and approved for deployment.
+- [Investigation and evidence handling](incident-response/README.md)
+- [KQL usage and validation](hunting/README.md)
+- [Case reporting template](reporting/case-template.md)
+- [Detection tuning and change control](detections/README.md)
+
+Use read-only hunting first. Containment and production changes require incident lead approval. Keep live evidence in the authorized incident management system, not this repository. All queries are schema-reviewed reference drafts; not tested against live telemetry. Validate data coverage and action values before use. References: [Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/), [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/), [Microsoft security operations](https://learn.microsoft.com/security/operations/).

@@ -1,0 +1,8 @@
+// remote-logon-pivot | XDR | DeviceLogonEvents
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Successful and failed logons on a selected device; validate exact LogonType values in the portal.
+let device = "<DEVICE_ID>";
+DeviceLogonEvents
+| where Timestamp > ago(7d) and DeviceId == device
+| project Timestamp, DeviceId, DeviceName, AccountDomain, AccountName, LogonType, ActionType, RemoteIP
+| order by Timestamp asc

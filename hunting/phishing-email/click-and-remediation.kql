@@ -1,0 +1,8 @@
+// click-and-remediation | XDR | UrlClickEvents, EmailPostDeliveryEvents
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Click-through and remediation rows are distinct events; validate actual access and outcome.
+let messageId = "<NETWORK_MESSAGE_ID>";
+union
+(UrlClickEvents | where Timestamp > ago(30d) and NetworkMessageId == messageId | project Timestamp, EventSource="Safe Links", NetworkMessageId, Actor=AccountUpn, Detail=Url, ActionType, Outcome=tostring(IsClickedThrough)),
+(EmailPostDeliveryEvents | where Timestamp > ago(30d) and NetworkMessageId == messageId | project Timestamp, EventSource="Post delivery", NetworkMessageId, Actor=RecipientEmailAddress, Detail="", ActionType, Outcome=ActionResult)
+| order by Timestamp asc

@@ -1,0 +1,8 @@
+// entra-directory-changes | Sentinel | AuditLogs
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Search reset, role and authentication-method activity names; verify the exact event.
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName has_any ("password","role","authentication method","member")
+| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources, CorrelationId
+| order by TimeGenerated asc

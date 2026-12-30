@@ -1,0 +1,7 @@
+// directory-access-review | Sentinel | SecurityEvent
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// 4662 candidates require auditing/SACL coverage and event detail validation; not a DCSync detector.
+SecurityEvent
+| where TimeGenerated > ago(24h) and EventID == 4662
+| project TimeGenerated, Computer, SubjectAccount, Activity, EventData
+| order by TimeGenerated asc

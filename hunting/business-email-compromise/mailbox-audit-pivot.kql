@@ -1,0 +1,8 @@
+// mailbox-audit-pivot | XDR | CloudAppEvents
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Review observed operations, including mailbox changes; confirm details in audit records.
+let accountId = "<ACCOUNT_OBJECT_ID>";
+CloudAppEvents
+| where Timestamp > ago(7d) and AccountObjectId == accountId
+| project Timestamp, Application, ActionType, IPAddress, ObjectName, IsAdminOperation
+| order by Timestamp asc

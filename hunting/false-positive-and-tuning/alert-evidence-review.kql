@@ -1,0 +1,9 @@
+// alert-evidence-review | XDR | AlertInfo, AlertEvidence
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Correlate alert with its evidence; one alert can have multiple evidence rows.
+let alert = "<ALERT_ID>";
+AlertInfo
+| where Timestamp > ago(30d) and AlertId == alert
+| project AlertId, AlertTime=Timestamp, Title, Severity, Category, ServiceSource
+| join kind=leftouter (AlertEvidence | where Timestamp > ago(30d) | project AlertId, EvidenceTime=Timestamp, EntityType, EvidenceRole, DeviceId, AccountUpn, RemoteIP, SHA1) on AlertId
+| order by EvidenceTime asc

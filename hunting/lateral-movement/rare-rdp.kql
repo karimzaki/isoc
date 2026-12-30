@@ -1,0 +1,14 @@
+// rare-rdp | Sentinel | SecurityEvent
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// New account, host and IP combinations; rare does not mean malicious.
+let window = 1d;
+let baseline = 14d;
+let Rdp = SecurityEvent
+| where TimeGenerated >= ago(baseline + window)
+| where EventID == 4624 and LogonType == 10
+| where isnotempty(Account) and isnotempty(IpAddress)
+| extend Account = tolower(Account), Computer = tolower(Computer);
+let Known = Rdp | where TimeGenerated < ago(window) | distinct Account, Computer, IpAddress;
+Rdp | where TimeGenerated >= ago(window)
+| join kind=leftanti Known on Account, Computer, IpAddress
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Logons=count() by Account, Computer, IpAddress

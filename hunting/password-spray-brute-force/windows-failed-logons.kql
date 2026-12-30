@@ -1,0 +1,8 @@
+// windows-failed-logons | Sentinel | SecurityEvent
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// 4625 failures with relevant substatus; IP may be unavailable or intermediary.
+SecurityEvent
+| where TimeGenerated > ago(24h) and EventID == 4625
+| where SubStatus in~ ("0xC000006A","0xC0000064")
+| summarize Failures=count(), Accounts=dcount(Account), Targets=make_set(Account,50), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by IpAddress, Computer, LogonType, bin(TimeGenerated,15m)
+| order by Failures desc

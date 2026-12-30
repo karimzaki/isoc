@@ -1,0 +1,7 @@
+// windows-persistence-events | Sentinel | SecurityEvent
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Event collection and policy determine coverage; review task/service creation events.
+SecurityEvent
+| where TimeGenerated > ago(7d) and EventID in (4697,4698,4702)
+| project TimeGenerated, Computer, Account, EventID, Activity
+| order by TimeGenerated asc

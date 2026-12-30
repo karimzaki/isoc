@@ -1,0 +1,8 @@
+// suspected-device-processes | XDR | DeviceProcessEvents
+// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Review process ancestry around encryption onset; do not run suspected files.
+let device = "<DEVICE_ID>";
+DeviceProcessEvents
+| where Timestamp > ago(24h) and DeviceId == device
+| project Timestamp, DeviceId, FileName, SHA1, ProcessCommandLine, InitiatingProcessFileName, AccountName
+| order by Timestamp asc
