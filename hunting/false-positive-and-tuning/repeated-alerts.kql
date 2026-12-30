@@ -1,7 +1,7 @@
 // repeated-alerts | XDR | AlertInfo
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Find recurring alert titles by source and severity, then sample underlying events before tuning.
 AlertInfo
 | where Timestamp > ago(14d)
+// Open a few real alerts of the top title before you change the rule.
 | summarize Alerts=dcount(AlertId), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by Title, ServiceSource, Severity
 | order by Alerts desc

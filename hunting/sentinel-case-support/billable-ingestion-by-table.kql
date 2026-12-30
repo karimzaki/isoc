@@ -1,6 +1,5 @@
 // billable-ingestion-by-table | Sentinel | Usage
-// Adapted from prior Sentinel cost inquiry. Decimal GB estimate (MB/1000), not invoice cost; check plan and actual pricing.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Billable volume per table for 30 days. It is an estimate of volume, not the invoice.
 Usage
 | where TimeGenerated > ago(30d) and IsBillable == true
 | summarize TotalGB=round(sum(Quantity)/1000,2) by DataType

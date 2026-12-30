@@ -1,0 +1,11 @@
+// entra-low-and-slow-spray | Sentinel | SigninLogs
+// Finds sprays that rotate source IPs and stay under per-IP thresholds. Groups by client pattern instead of IP. Many accounts with few attempts per IP is the signal.
+SigninLogs
+// Two weeks, because a slow attack does not show in one day.
+| where TimeGenerated > ago(14d) and ResultType in ("50126","50053")
+| where isnotempty(IPAddress) and isnotempty(UserPrincipalName)
+| summarize Failures=count(), Accounts=dcount(UserPrincipalName), SourceIps=dcount(IPAddress), Countries=make_set(Location,20), Targets=make_set(UserPrincipalName,50), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppDisplayName, UserAgent, Day=bin(TimeGenerated,1d)
+// A low number with many addresses is typical for a slow spray.
+| extend AttemptsPerIp = round(todouble(Failures) / SourceIps, 1)
+| where Accounts >= 5 and SourceIps >= 5
+| order by Accounts desc

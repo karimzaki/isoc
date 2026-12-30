@@ -1,6 +1,5 @@
 // identity-risk-dismissal | Sentinel | AADUserRiskEvents
-// Adapted from retrieved historical risk query. Use documented RiskState and treat the previously observed RiskDetail value as conditional, not guaranteed.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Risk detections that someone dismissed for this user. The RiskDetail value was seen in one environment, so check it in yours.
 let target = "<USER_UPN>";
 AADUserRiskEvents
 | where TimeGenerated > ago(30d) and UserPrincipalName =~ target

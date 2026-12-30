@@ -1,0 +1,9 @@
+// remote-access-tool-activity | XDR | DeviceProcessEvents, DeviceNetworkEvents
+// Child processes and connections of the tool. Child shells or discovery commands indicate hands-on use. Relay addresses belong to the vendor and do not identify the remote operator.
+let device = "<DEVICE_ID>";
+let toolProcess = "<TOOL_PROCESS_NAME>";
+// What the tool started, and where it connected.
+union
+(DeviceProcessEvents | where Timestamp > ago(30d) and DeviceId == device and (InitiatingProcessFileName =~ toolProcess or InitiatingProcessParentFileName =~ toolProcess) | project Timestamp, Source="Process", ActionType, Detail=ProcessCommandLine, Account=AccountName),
+(DeviceNetworkEvents | where Timestamp > ago(30d) and DeviceId == device and InitiatingProcessFileName =~ toolProcess | project Timestamp, Source="Network", ActionType, Detail=strcat(RemoteIP,":",tostring(RemotePort)," ",RemoteUrl), Account=InitiatingProcessAccountName)
+| order by Timestamp asc

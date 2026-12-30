@@ -1,7 +1,7 @@
 # Domain controller attacks and suspicious directory replication
 
 **Initial priority:** Critical (adjust to confirmed impact)  
-**MITRE ATT&CK:** T1003.006  
+**MITRE ATT&CK:** T1003.006 (DCSync), T1207 (rogue domain controller)  
 **Trigger:** Defender for Identity suspicious replication alert or unusual directory access.
 
 ## Investigation

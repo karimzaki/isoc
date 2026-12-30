@@ -1,12 +1,16 @@
 # Integrated Security Operations (iSOC)
 
-Private, reusable Microsoft Security investigation library. No customer data, actual identities, device names, tenant IDs, indicators, or incident evidence are stored. All input values are placeholders.
+Runbooks, KQL and anonymized cases for security teams that use Microsoft Defender XDR, Microsoft Sentinel and Entra ID. I built it for my own investigations and keep it as a reference for SOC analysts.
+
+There is no customer data here: no real users, devices, tenant IDs, addresses or evidence. Every input value is a placeholder.
+
+**New here?** Open the runbook that matches your alert, follow its steps, and run the KQL linked beside it. Then use the case template to record what you found.
 
 ## Investigation catalog
 
 | Runbook | Initial priority (adjust to impact) | Queries |
 |---|---|---|
-| [Lateral movement — RDP, SMB and remote logons](incident-response/lateral-movement/README.md) | High | [KQL](hunting/lateral-movement/README.md) |
+| [Lateral movement: RDP, SMB and remote logons](incident-response/lateral-movement/README.md) | High | [KQL](hunting/lateral-movement/README.md) |
 | [Ransomware and destructive activity](incident-response/ransomware/README.md) | Critical | [KQL](hunting/ransomware/README.md) |
 | [Malware, suspicious file and execution](incident-response/malware/README.md) | High | [KQL](hunting/malware/README.md) |
 | [Phishing, malicious links and attachments](incident-response/phishing-email/README.md) | High | [KQL](hunting/phishing-email/README.md) |
@@ -19,6 +23,7 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 | [Command and control and suspicious outbound connections](incident-response/command-and-control/README.md) | High | [KQL](hunting/command-and-control/README.md) |
 | [Business email compromise and mailbox abuse](incident-response/business-email-compromise/README.md) | High | [KQL](hunting/business-email-compromise/README.md) |
 | [Domain controller attacks and suspicious directory replication](incident-response/directory-replication/README.md) | Critical | [KQL](hunting/directory-replication/README.md) |
+| [Unauthorized remote access tools](incident-response/remote-access-tools/README.md) | High | [KQL](hunting/remote-access-tools/README.md) |
 | [False positives, benign activity and detection tuning](incident-response/false-positive-and-tuning/README.md) | As assigned | [KQL](hunting/false-positive-and-tuning/README.md) |
 | [Insider risk and Purview data security](incident-response/insider-risk/README.md) | Risk-based | [KQL](hunting/insider-risk/README.md) |
 
@@ -48,6 +53,6 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 - [Investigation and evidence handling](incident-response/README.md)
 - [KQL usage and validation](hunting/README.md)
 - [Case reporting template](reporting/case-template.md)
-- [Detection tuning and change control](detections/README.md)
+- [Detection tuning, change control and candidate rules](detections/README.md)
 
-Use read-only hunting first. Containment and production changes must remain within documented delegated authority; consult the [decision matrix](secops-team/raci-and-authority.md) and escalate material decisions. Keep live evidence in the authorized incident management system, not this repository. All queries are schema-reviewed reference drafts; not tested against live telemetry. Validate data coverage and action values before use. References: [Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/), [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/), [Microsoft security operations](https://learn.microsoft.com/security/operations/).
+Use read-only hunting first. Containment and production changes must remain within documented delegated authority; consult the [decision matrix](secops-team/raci-and-authority.md) and escalate material decisions. Keep live evidence in the authorized incident management system, not this repository. All queries are parser-checked against the published Microsoft schema but have not been run on live telemetry. Validate data coverage and action values before use. References: [Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/), [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/), [Microsoft security operations](https://learn.microsoft.com/security/operations/).

@@ -16,6 +16,7 @@
 |---|---|---|
 | [file-activity-burst](../../hunting/ransomware/file-activity-burst.kql) | XDR | DeviceFileEvents |
 | [suspected-device-processes](../../hunting/ransomware/suspected-device-processes.kql) | XDR | DeviceProcessEvents |
+| [recovery-inhibition-commands](../../hunting/ransomware/recovery-inhibition-commands.kql) | XDR | DeviceProcessEvents |
 
 ## Containment and escalation
 

@@ -16,6 +16,7 @@
 |---|---|---|
 | [windows-password-change-reset](../../hunting/privilege-password-changes/windows-password-change-reset.kql) | Sentinel | SecurityEvent |
 | [entra-directory-changes](../../hunting/privilege-password-changes/entra-directory-changes.kql) | Sentinel | AuditLogs |
+| [windows-group-membership-changes](../../hunting/privilege-password-changes/windows-group-membership-changes.kql) | Sentinel | SecurityEvent |
 
 ## Containment and escalation
 

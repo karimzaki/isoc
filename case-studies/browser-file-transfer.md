@@ -36,7 +36,7 @@ Detection of browser activity does not by itself confirm successful upload or se
 
 Assigned investigator submits disposition and evidence. SecOps lead reviews; case owner closes only after transfer outcome, scope and risk are adequately addressed or a properly authorized exception is recorded. If sensitivity or authorization is unresolved, maintain open/undetermined status unless policy permits risk-reviewed closure.
 
-**Historical closure:** not verified in the retained anonymized summary. The above is the required closure path, not a claim that the case was actually closed.
+The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
 
 ## Lessons learned
 

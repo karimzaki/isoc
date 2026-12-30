@@ -1,5 +1,4 @@
 // outbound-email-scope | XDR | EmailEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Review messages attributed to the selected sender; verify spoofing and submission evidence separately.
 let sender = "<USER_UPN>";
 EmailEvents

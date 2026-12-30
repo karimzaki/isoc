@@ -1,7 +1,7 @@
 # Business email compromise and mailbox abuse
 
 **Initial priority:** High (adjust to confirmed impact)  
-**MITRE ATT&CK:** T1114, T1098  
+**MITRE ATT&CK:** T1114.003, T1098.002, T1564.008  
 **Trigger:** Suspicious inbox rule, forwarding, unexpected mail or payment manipulation.
 
 ## Investigation
@@ -16,6 +16,7 @@
 |---|---|---|
 | [mailbox-audit-pivot](../../hunting/business-email-compromise/mailbox-audit-pivot.kql) | XDR | CloudAppEvents |
 | [outbound-email-scope](../../hunting/business-email-compromise/outbound-email-scope.kql) | XDR | EmailEvents |
+| [inbox-rule-and-forwarding-changes](../../hunting/business-email-compromise/inbox-rule-and-forwarding-changes.kql) | XDR | CloudAppEvents |
 
 ## Containment and escalation
 

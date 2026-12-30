@@ -1,6 +1,6 @@
 # Repeated failed logons involving internal authentication systems
 
-**Source type:** Anonymized reconstruction from historical analytics-rule review; not a confirmed intrusion. Anonymized learning reference; not a copy of the original incident record.
+**Source type:** Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.
 
 ## Observations reported in prior review
 
@@ -34,7 +34,17 @@ The event-recording system may be an intermediary; source endpoint, account beha
 
 Do not close automatically because IPs are internal. Assigned investigator presents expected-behavior evidence or supported attack verdict; delegated senior reviewer approves uncertain cases. Case owner closes after review and tracks the rule change separately.
 
-**Historical closure:** not verified in the retained anonymized summary. The above is the required closure path, not a claim that the case was actually closed.
+**Rule changes developed after the review:**
+
+- Alert on a pattern (10 failures, or 5 distinct users, from one source in 15 minutes) instead of every failed logon.
+- Compare substatus values without case sensitivity; the original filter could miss bad-password events.
+- Match the failure window to the run frequency. Overlapping time bins had caused duplicate alerts.
+- Raise severity when the same account succeeds after failures from the same source.
+- Add 4771 and 4776 coverage for domain controllers, and prefer Defender for Identity where sensors are installed.
+
+The result is the [failed-logon-pattern](../detections/failed-logon-pattern.kql) candidate rule.
+
+The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
 
 ## Lessons learned
 

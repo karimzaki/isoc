@@ -1,6 +1,5 @@
 // alert-evidence | XDR | AlertInfo, AlertEvidence
-// New; scope an existing IRM alert and related entities. Confirm ServiceSource in the alert rather than assuming a provider string.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// One Insider Risk alert with the accounts, devices and files that belong to it.
 let alertId = "<ALERT_ID>";
 AlertInfo
 | where Timestamp > ago(30d) and AlertId == alertId

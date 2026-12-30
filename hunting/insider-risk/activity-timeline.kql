@@ -1,6 +1,5 @@
 // activity-timeline | XDR | DataSecurityEvents
-// New; review the actual recorded activity, policy match, destination and sensitivity; no conclusion about intent.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Everything Purview recorded for one approved user, in time order. It shows what happened. It says nothing about why.
 let target = "<APPROVED_USER_UPN>";
 DataSecurityEvents
 | where Timestamp > ago(30d) and AccountUpn =~ target

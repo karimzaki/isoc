@@ -1,7 +1,7 @@
 // ip-cross-source-correlation | Sentinel | CommonSecurityLog, SigninLogs, AADNonInteractiveUserSignInLogs
-// Reconstructed from previous IOC investigation; preserve IP roles and authentication outcome. All 3 sources required; use only available branches if necessary.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// One address in the firewall and in the sign-in logs. Remove a part if you do not collect that table.
 let ip = "<IP_ADDRESS>";
+// In the firewall log the address can be the source or the destination, so the role is kept.
 union
 (CommonSecurityLog | where TimeGenerated > ago(7d) | where SourceIP == ip or DestinationIP == ip | project TimeGenerated, Source="Firewall", IPAddress=ip, IPRole=case(SourceIP==ip and DestinationIP==ip,"Both",SourceIP==ip,"Source","Destination"), Account=SourceUserName, Context=strcat(SourceIP," -> ",DestinationIP), Outcome=DeviceAction),
 (SigninLogs | where TimeGenerated > ago(7d) and IPAddress == ip | project TimeGenerated, Source="Interactive", IPAddress, IPRole="Reported client", Account=UserPrincipalName, Context=AppDisplayName, Outcome=ResultType),

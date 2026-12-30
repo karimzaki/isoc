@@ -1,6 +1,6 @@
 # Employee departure: risk-based data protection scenario
 
-**Source:** Reconstructed from an earlier architecture and monitoring discussion, not a real confirmed transfer or misconduct case. No employee names, dates, group names, customer identifiers, domains or policy exports have been retained.
+**Source:** A design scenario. It does not describe a real person or a confirmed case. No employee names, dates, group names, customer identifiers, domains or policy exports have been retained.
 
 ## Context and objectives
 
@@ -18,7 +18,7 @@ An approved employment-transition workflow sought to identify unusual data activ
 | Case owner | Submit findings, classification, verified actions and residual-risk decision for review |
 | Authorized closer | SOC case owner closes after delegated approval; IRM investigator separately applies appropriate Purview case disposition and checks shared alert status |
 
-## Closure examples (conditional, not historical outcomes)
+## Closure examples
 
 - Authorized handover: verify approved purpose and transfer conditions; document expected activity and policy decision, then close after delegated approval.
 - Credible unauthorized transfer: maintain active investigation, scope exposure, apply authorized containment and escalate.

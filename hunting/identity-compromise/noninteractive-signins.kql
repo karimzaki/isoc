@@ -1,5 +1,4 @@
 // noninteractive-signins | Sentinel | AADNonInteractiveUserSignInLogs
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Review token-associated sign-ins separately; coverage depends on connector and retention.
 let target = "<USER_UPN>";
 AADNonInteractiveUserSignInLogs

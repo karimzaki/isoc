@@ -1,25 +1,25 @@
 # Sentinel case support, correlation and operational queries
 
-These queries are sanitized, schema-reviewed reference drafts; not executed against live telemetry. Historical query text was recovered where available, adapted with placeholders or reconstructed from summarized logic. New query templates are labeled. Run individually in the listed query surface, replace placeholders only in the authorized case environment and adjust UTC time windows and retention. Never commit results or real identifiers. All referenced source tables must be available; remove unavailable branches deliberately and record the coverage gap. No query output alone establishes malicious intent or complete containment.
+Queries I use to support cases. Replace the placeholders, set the time range, and check that the table has data for that period. They are checked against the published schema but have not been run in your environment. Do not save results in Git.
 
 | Query | Surface | Required telemetry | Provenance and interpretation |
 |---|---|---|---|
-| [incident-alert-evidence](incident-alert-evidence.kql) | Sentinel | SecurityIncident, SecurityAlert | New. Latest incident and alert snapshots; empty AlertIds may reflect connector/integration limitations. Use Defender case if appropriate. |
-| [incident-history-and-closure](incident-history-and-closure.kql) | Sentinel | SecurityIncident | New from closure and who-dismissed investigations; ModifiedBy may be a system, not the responsible individual; check the audit trail. |
-| [irm-alert-source-discovery](irm-alert-source-discovery.kql) | Sentinel | SecurityAlert | New. Discover actual provider/product names for IRM alert ingestion; a missing match is not proof of no alert. |
-| [identity-risk-dismissal](identity-risk-dismissal.kql) | Sentinel | AADUserRiskEvents | Adapted from retrieved historical risk query. Use documented RiskState and treat the previously observed RiskDetail value as conditional, not guaranteed. |
-| [identity-risk-feedback-audit](identity-risk-feedback-audit.kql) | Sentinel | AuditLogs | Adapted from retrieved historical audit KQL. Search candidate operation names plus broad risk terms; use exact audit name and actor in original record. |
-| [hybrid-password-reset-by-actor](hybrid-password-reset-by-actor.kql) | Sentinel | SecurityEvent, AuditLogs | Reconstructed from prior hybrid reset rule design. Actor and target are not necessarily normalized across AD and Entra; password writeback may duplicate one operation. Do not combine counts blindly. |
-| [windows-brute-force-by-account](windows-brute-force-by-account.kql) | Sentinel | SecurityEvent | Reconstructed from previous 4625 rule design (1h/30 starting point). Scope source-account pairs; do not blindly exclude DCs/internal IPs. |
-| [mdi-repeat-alerts](mdi-repeat-alerts.kql) | Sentinel | SecurityAlert | Adapted from prior Defender for Identity brute-force alert aggregation. Product/provider names vary, inspect raw alert source. Counts distinct alerts, not authentication attempts. |
-| [ip-cross-source-correlation](ip-cross-source-correlation.kql) | Sentinel | CommonSecurityLog, SigninLogs, AADNonInteractiveUserSignInLogs | Reconstructed from previous IOC investigation; preserve IP roles and authentication outcome. All 3 sources required; use only available branches if necessary. |
-| [signin-follow-on](signin-follow-on.kql) | Sentinel | SigninLogs, AADNonInteractiveUserSignInLogs | Reconstructed from prior failed-logon follow-up; inspect successful events after failures, without implying compromise. |
-| [m365-audit-user-pivot](m365-audit-user-pivot.kql) | Sentinel | OfficeActivity | New; Microsoft 365 audit activity by approved target. Review actual operation and ResultStatus; file events are not proof of disclosure. |
-| [identity-logon-timeline](identity-logon-timeline.kql) | XDR | IdentityLogonEvents | Adapted from retrieved historical identity investigation. This is Defender/MDI telemetry; not a replacement for full Entra sign-in logs. |
-| [device-network-ioc](device-network-ioc.kql) | XDR | DeviceNetworkEvents | Adapted from exact historical IOC query; replace IP, retain observed connection type rather than asserting success. |
-| [billable-ingestion-by-table](billable-ingestion-by-table.kql) | Sentinel | Usage | Adapted from prior Sentinel cost inquiry. Decimal GB estimate (MB/1000), not invoice cost; check plan and actual pricing. |
-| [dc-securityevent-volume](dc-securityevent-volume.kql) | Sentinel | SecurityEvent | Adapted from prior ingest analysis. Count by source, not necessarily unique underlying activity. |
-| [analytics-rule-table-dependencies](analytics-rule-table-dependencies.kql) | Azure Resource Graph | resources | Adapted from exact historic rule dependency query. Run in Resource Graph Explorer, not Log Analytics. Text matching cannot find all indirect function dependencies. |
+| [incident-alert-evidence](incident-alert-evidence.kql) | Sentinel | SecurityIncident, SecurityAlert | The latest version of one incident with its alerts. If the alert list is empty, open the case in the Defender portal. |
+| [incident-history-and-closure](incident-history-and-closure.kql) | Sentinel | SecurityIncident | Every change to one incident until it was closed. ModifiedBy can be an automation, so confirm the person in the audit log. |
+| [irm-alert-source-discovery](irm-alert-source-discovery.kql) | Sentinel | SecurityAlert | Finds the exact product and provider names that your Insider Risk alerts use. Run it once before you write a rule. |
+| [identity-risk-dismissal](identity-risk-dismissal.kql) | Sentinel | AADUserRiskEvents | Risk detections that someone dismissed for this user. The RiskDetail value was seen in one environment, so check it in yours. |
+| [identity-risk-feedback-audit](identity-risk-feedback-audit.kql) | Sentinel | AuditLogs | Who dismissed the risk or marked the user as safe. |
+| [hybrid-password-reset-by-actor](hybrid-password-reset-by-actor.kql) | Sentinel | SecurityEvent, AuditLogs | Many password resets by one person, in Active Directory or Entra ID. With password writeback one reset can appear in both, so do not add the two numbers together. |
+| [windows-brute-force-by-account](windows-brute-force-by-account.kql) | Sentinel | SecurityEvent | Many wrong passwords for one account from one address. 30 in one hour is a starting value. Do not exclude domain controllers without checking, because they can pass on logons from other systems. |
+| [mdi-repeat-alerts](mdi-repeat-alerts.kql) | Sentinel | SecurityAlert | Accounts or devices with several Defender for Identity brute force alerts in one hour. It counts alerts, not logon attempts. |
+| [ip-cross-source-correlation](ip-cross-source-correlation.kql) | Sentinel | CommonSecurityLog, SigninLogs, AADNonInteractiveUserSignInLogs | One address in the firewall and in the sign-in logs. Remove a part if you do not collect that table. |
+| [signin-follow-on](signin-follow-on.kql) | Sentinel | SigninLogs, AADNonInteractiveUserSignInLogs | All sign-ins of one user in the three days around failed logons. Look for a success from the same address. |
+| [m365-audit-user-pivot](m365-audit-user-pivot.kql) | Sentinel | OfficeActivity | Microsoft 365 audit activity of one user. Opening a file does not prove that it was shared. |
+| [identity-logon-timeline](identity-logon-timeline.kql) | XDR | IdentityLogonEvents | Logons of one user seen by Defender for Identity. For cloud sign-ins use the Entra ID sign-in tables. |
+| [device-network-ioc](device-network-ioc.kql) | XDR | DeviceNetworkEvents | Devices that contacted one address. ActionType tells you if the connection succeeded or only was attempted. |
+| [billable-ingestion-by-table](billable-ingestion-by-table.kql) | Sentinel | Usage | Billable volume per table for 30 days. It is an estimate of volume, not the invoice. |
+| [dc-securityevent-volume](dc-securityevent-volume.kql) | Sentinel | SecurityEvent | Which events and servers create most of the SecurityEvent volume. |
+| [analytics-rule-table-dependencies](analytics-rule-table-dependencies.kql) | Azure Resource Graph | resources | Run it in Azure Resource Graph Explorer, not in Logs. Lists the rules that read a table, before you filter the table or move it to cheaper storage. Tables used inside saved functions are not found. |
 
 ## Microsoft schema references
 

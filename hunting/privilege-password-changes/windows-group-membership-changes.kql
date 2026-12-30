@@ -1,0 +1,7 @@
+// windows-group-membership-changes | Sentinel | SecurityEvent
+// Member added to a global (4728), local (4732) or universal (4756) security group; removals are 4729, 4733 and 4757. Compare with approved change records.
+SecurityEvent
+| where TimeGenerated > ago(7d) and EventID in (4728,4729,4732,4733,4756,4757)
+// SubjectAccount made the change. MemberName was added or removed.
+| project TimeGenerated, EventID, Activity, Actor=SubjectAccount, GroupName=TargetAccount, MemberName, MemberSid, Computer
+| order by TimeGenerated asc

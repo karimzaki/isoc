@@ -1,5 +1,4 @@
 // message-delivery | XDR | EmailEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Review delivery action and location; correlate per recipient.
 let messageId = "<NETWORK_MESSAGE_ID>";
 EmailEvents

@@ -1,0 +1,9 @@
+// dc-kerberos-ntlm-failures | Sentinel | SecurityEvent
+// Domain controllers log many failures as 4771 (Kerberos pre-authentication, 0x18 = bad password) or 4776 (NTLM validation), not 4625. The Sentinel Common event set includes 4771 but not 4776; add 4776 to the data collection rule on domain controllers.
+SecurityEvent
+| where TimeGenerated > ago(24h) and EventID in (4771,4776)
+| where (EventID == 4771 and Status =~ "0x18") or (EventID == 4776 and Status in~ ("0xC000006A","0xC0000064"))
+// Kerberos and NTLM events use different columns for the same information.
+| extend TargetName = coalesce(TargetUserName, TargetAccount), Source = coalesce(IpAddress, Workstation)
+| summarize Failures=count(), Accounts=dcount(TargetName), Targets=make_set(TargetName,50), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by EventID, Source, Computer
+| order by Accounts desc, Failures desc

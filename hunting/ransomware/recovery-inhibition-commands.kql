@@ -1,0 +1,12 @@
+// recovery-inhibition-commands | XDR | DeviceProcessEvents
+// Commands that delete shadow copies, backup catalogs or recovery options (T1490). Backup software and administrators can run some of these; check the parent process.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+// Ransomware often deletes backups and shadow copies before it encrypts.
+| where (FileName =~ "vssadmin.exe" and ProcessCommandLine has_any ("delete","resize"))
+    or (FileName =~ "wmic.exe" and ProcessCommandLine has "shadowcopy" and ProcessCommandLine has "delete")
+    or (FileName =~ "wbadmin.exe" and ProcessCommandLine has "delete")
+    or (FileName =~ "bcdedit.exe" and ProcessCommandLine has_any ("recoveryenabled","ignoreallfailures"))
+    or (FileName in~ ("powershell.exe","pwsh.exe") and ProcessCommandLine has "Win32_ShadowCopy")
+| project Timestamp, DeviceId, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp asc

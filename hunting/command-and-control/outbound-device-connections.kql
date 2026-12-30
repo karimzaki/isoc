@@ -1,9 +1,9 @@
 // outbound-device-connections | XDR | DeviceNetworkEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Summarizes observed destinations, not byte transfer or proof of C2.
 let device = "<DEVICE_ID>";
 DeviceNetworkEvents
 | where Timestamp > ago(24h) and DeviceId == device
 | where isnotempty(RemoteIP)
+// Regular connections from an unknown process are worth a closer look.
 | summarize Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Actions=make_set(ActionType,10) by DeviceId, RemoteIP, RemotePort, RemoteUrl, InitiatingProcessFileName
 | order by Events desc

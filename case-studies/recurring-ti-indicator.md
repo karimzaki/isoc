@@ -1,6 +1,6 @@
 # Recurring threat-intelligence IP matches
 
-**Source type:** Anonymized reconstruction from historical detection review; not a confirmed intrusion. Anonymized learning reference; not a copy of the original incident record.
+**Source type:** Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.
 
 ## Observations reported in prior review
 
@@ -34,7 +34,7 @@ Actual indicator, geolocation, organization and event details omitted. Reputatio
 
 If corroboration supports benign expected activity, delegated reviewer approves closure; if evidence is inconclusive, document gaps and keep monitoring or follow formal undetermined closure policy. Case owner records disposition; rule changes remain separately reviewed.
 
-**Historical closure:** not verified in the retained anonymized summary. The above is the required closure path, not a claim that the case was actually closed.
+The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
 
 ## Lessons learned
 

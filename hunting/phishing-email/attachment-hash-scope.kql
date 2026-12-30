@@ -1,0 +1,10 @@
+// attachment-hash-scope | XDR | EmailAttachmentInfo, EmailEvents
+// Finds which mailboxes received an attachment. Zero rows can mean the file arrived through a personal mailbox or another channel that Defender for Office 365 does not inspect.
+let hash = "<SHA256>";
+EmailAttachmentInfo
+| where Timestamp > ago(30d) and SHA256 =~ hash
+| project NetworkMessageId, RecipientEmailAddress, FileName, SHA256
+// Add the message details for each recipient.
+| join kind=leftouter (EmailEvents | where Timestamp > ago(30d) | project Timestamp, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, SenderMailFromAddress, SenderIPv4, Subject, DeliveryAction, LatestDeliveryLocation, AuthenticationDetails, ThreatTypes) on NetworkMessageId, RecipientEmailAddress
+| project Timestamp, SenderFromAddress, SenderMailFromAddress, SenderIPv4, RecipientEmailAddress, Subject, FileName, SHA256, DeliveryAction, LatestDeliveryLocation, AuthenticationDetails, ThreatTypes
+| order by Timestamp asc

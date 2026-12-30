@@ -1,15 +1,15 @@
 # Insider risk investigation queries
 
-These queries are sanitized, schema-reviewed reference drafts; not executed against live telemetry. Historical query text was recovered where available, adapted with placeholders or reconstructed from summarized logic. New query templates are labeled. Run individually in the listed query surface, replace placeholders only in the authorized case environment and adjust UTC time windows and retention. Never commit results or real identifiers. All referenced source tables must be available; remove unavailable branches deliberately and record the coverage gap. No query output alone establishes malicious intent or complete containment.
+Use these only after the investigation is approved, for the approved person and period. They show recorded activity, not intent. They are checked against the published schema but have not been run in your environment. Do not save results in Git.
 
 | Query | Surface | Required telemetry | Provenance and interpretation |
 |---|---|---|---|
-| [alert-evidence](alert-evidence.kql) | XDR | AlertInfo, AlertEvidence | New; scope an existing IRM alert and related entities. Confirm ServiceSource in the alert rather than assuming a provider string. |
-| [behavior-timeline](behavior-timeline.kql) | XDR | DataSecurityBehaviors | New; summarized behavioral context; ActivityCount is not a count of unique files or proof of transfer. |
-| [activity-timeline](activity-timeline.kql) | XDR | DataSecurityEvents | New; review the actual recorded activity, policy match, destination and sensitivity; no conclusion about intent. |
-| [dlp-policy-outcomes](dlp-policy-outcomes.kql) | XDR | DataSecurityEvents | Adapted from prior DLP investigations; documented enforcement mode is not proof of subsequent transfer or final outcome. |
-| [external-removable-print](external-removable-print.kql) | XDR | DataSecurityEvents | New from previously discussed endpoint DLP and departure-monitoring use cases. Location type 3 is removable; verify event details and authorization. |
-| [cloud-context](cloud-context.kql) | XDR | CloudAppEvents | Adapted from earlier cloud-app investigations; verify supported ActionType values, operation result and business purpose. |
+| [alert-evidence](alert-evidence.kql) | XDR | AlertInfo, AlertEvidence | One Insider Risk alert with the accounts, devices and files that belong to it. |
+| [behavior-timeline](behavior-timeline.kql) | XDR | DataSecurityBehaviors | Summarized behavior for one approved user. ActivityCount counts activities, not files. |
+| [activity-timeline](activity-timeline.kql) | XDR | DataSecurityEvents | Everything Purview recorded for one approved user, in time order. It shows what happened. It says nothing about why. |
+| [dlp-policy-outcomes](dlp-policy-outcomes.kql) | XDR | DataSecurityEvents | Which DLP policies matched, and if the policy audited, warned or blocked. A later copy by another path is not visible here. |
+| [external-removable-print](external-removable-print.kql) | XDR | DataSecurityEvents | The three usual ways out: a web domain, a removable drive or a printer. |
+| [cloud-context](cloud-context.kql) | XDR | CloudAppEvents | Cloud app activity around the same period. Check with the manager if the work explains it. |
 
 ## Microsoft schema references
 

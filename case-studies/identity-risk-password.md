@@ -35,7 +35,7 @@ No definitive sign-in result, actor attribution, downstream resource access or a
 
 Investigator submits validated sign-in and downstream-access outcomes. For high-risk or unresolved P3 cases, senior reviewer approval is required; case owner closes only with supported verdict and verified mitigation or risk-owner acceptance as permitted. Otherwise remain active.
 
-**Historical closure:** not verified in the retained anonymized summary. The above is the required closure path, not a claim that the case was actually closed.
+The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
 
 ## Lessons learned
 

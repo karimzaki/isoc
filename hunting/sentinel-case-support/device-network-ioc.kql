@@ -1,6 +1,5 @@
 // device-network-ioc | XDR | DeviceNetworkEvents
-// Adapted from exact historical IOC query; replace IP, retain observed connection type rather than asserting success.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Devices that contacted one address. ActionType tells you if the connection succeeded or only was attempted.
 let ip = "<IP_ADDRESS>";
 DeviceNetworkEvents
 | where Timestamp > ago(7d) and RemoteIP == ip

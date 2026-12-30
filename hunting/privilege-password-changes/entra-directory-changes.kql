@@ -1,8 +1,9 @@
 // entra-directory-changes | Sentinel | AuditLogs
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
-// Search reset, role and authentication-method activity names; verify the exact event.
+// Covers password, role, security info (MFA method), group membership and application consent activity. Names follow the Entra audit activity reference; confirm the exact event.
 AuditLogs
 | where TimeGenerated > ago(7d)
-| where OperationName has_any ("password","role","authentication method","member")
-| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources, CorrelationId
+| where OperationName has_any ("password","role","security info","Strong Authentication","member to group","Consent to application","delegated permission grant","app role assignment")
+// The change can come from a person or from an application.
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName)), ActorIp = tostring(InitiatedBy.user.ipAddress), Target = tostring(TargetResources[0].userPrincipalName)
+| project TimeGenerated, OperationName, Result, Actor, ActorIp, Target, TargetResources, CorrelationId
 | order by TimeGenerated asc

@@ -1,5 +1,4 @@
 // cloud-file-activity | XDR | CloudAppEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Review observed activity types; not all actions are transfers or successful.
 let accountId = "<ACCOUNT_OBJECT_ID>";
 CloudAppEvents

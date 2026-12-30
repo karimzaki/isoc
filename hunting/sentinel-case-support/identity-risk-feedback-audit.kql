@@ -1,6 +1,5 @@
 // identity-risk-feedback-audit | Sentinel | AuditLogs
-// Adapted from retrieved historical audit KQL. Search candidate operation names plus broad risk terms; use exact audit name and actor in original record.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Who dismissed the risk or marked the user as safe.
 let target = "<USER_UPN>";
 AuditLogs
 | where TimeGenerated > ago(30d)

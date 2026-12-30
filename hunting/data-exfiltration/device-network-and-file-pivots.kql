@@ -1,7 +1,7 @@
 // device-network-and-file-pivots | XDR | DeviceFileEvents, DeviceNetworkEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Temporal correlation is a lead, not proof a particular file was uploaded.
 let device = "<DEVICE_ID>";
+// Files and connections in one timeline, to see what was opened just before an upload.
 union
 (DeviceFileEvents | where Timestamp > ago(24h) and DeviceId == device | project Timestamp, DeviceId, Source="File", ActionType, Detail=FileName, Process=InitiatingProcessFileName),
 (DeviceNetworkEvents | where Timestamp > ago(24h) and DeviceId == device | project Timestamp, DeviceId, Source="Network", ActionType, Detail=strcat(RemoteIP," ",RemoteUrl), Process=InitiatingProcessFileName)

@@ -1,6 +1,5 @@
 // irm-alert-source-discovery | Sentinel | SecurityAlert
-// New. Discover actual provider/product names for IRM alert ingestion; a missing match is not proof of no alert.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Finds the exact product and provider names that your Insider Risk alerts use. Run it once before you write a rule.
 SecurityAlert
 | where TimeGenerated > ago(7d)
 | where ProductName contains "Insider Risk" or ProviderName contains "InsiderRisk" or ProductComponentName contains "Insider Risk"

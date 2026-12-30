@@ -1,11 +1,11 @@
 // mdi-repeat-alerts | Sentinel | SecurityAlert
-// Adapted from prior Defender for Identity brute-force alert aggregation. Product/provider names vary, inspect raw alert source. Counts distinct alerts, not authentication attempts.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Accounts or devices with several Defender for Identity brute force alerts in one hour. It counts alerts, not logon attempts.
 SecurityAlert
 | where TimeGenerated > ago(1h)
 | where AlertName contains "brute force"
 | where ProviderName =~ "Azure Advanced Threat Protection" or ProductName contains "Defender for Identity"
 | where isnotempty(CompromisedEntity)
 | summarize Alerts=dcount(SystemAlertId), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CompromisedEntity
+// Two alerts can be a coincidence. Three in one hour is worth a look.
 | where Alerts >= 3
 | order by Alerts desc

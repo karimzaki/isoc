@@ -1,8 +1,8 @@
 // destination-prevalence | XDR | DeviceNetworkEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Identify hosts and process variants contacting the same destination.
 let ip = "<IP_ADDRESS>";
 DeviceNetworkEvents
 | where Timestamp > ago(7d) and RemoteIP == ip
+// One device is unusual. Hundreds of devices usually means a normal service.
 | summarize Events=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceId, DeviceName, InitiatingProcessFileName, RemotePort, ActionType
 | order by Events desc

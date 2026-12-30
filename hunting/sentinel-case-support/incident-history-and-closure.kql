@@ -1,6 +1,5 @@
 // incident-history-and-closure | Sentinel | SecurityIncident
-// New from closure and who-dismissed investigations; ModifiedBy may be a system, not the responsible individual; check the audit trail.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Every change to one incident until it was closed. ModifiedBy can be an automation, so confirm the person in the audit log.
 let incidentNumber = toint("<INCIDENT_NUMBER>");
 SecurityIncident
 | where TimeGenerated > ago(30d) and IncidentNumber == incidentNumber

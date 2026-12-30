@@ -1,6 +1,5 @@
 // identity-logon-timeline | XDR | IdentityLogonEvents
-// Adapted from retrieved historical identity investigation. This is Defender/MDI telemetry; not a replacement for full Entra sign-in logs.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Logons of one user seen by Defender for Identity. For cloud sign-ins use the Entra ID sign-in tables.
 let target = "<USER_UPN>";
 IdentityLogonEvents
 | where Timestamp > ago(7d) and AccountUpn =~ target

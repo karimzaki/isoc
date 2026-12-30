@@ -1,0 +1,9 @@
+// remote-access-tool-origin | XDR | DeviceFileEvents, DeviceEvents
+// Shows how the tool arrived and when its service was installed. Zero rows can mean installation happened before Advanced Hunting retention; collect registry and event log evidence instead.
+let device = "<DEVICE_ID>";
+let tool = "<TOOL_NAME>";
+// The download and the service installation in one timeline.
+union
+(DeviceFileEvents | where Timestamp > ago(30d) and DeviceId == device and FileName has tool | project Timestamp, Source="File", ActionType, FileName, FolderPath, Origin=FileOriginUrl, Referrer=FileOriginReferrerUrl, Parent=InitiatingProcessFileName, ParentCommand=InitiatingProcessCommandLine, Account=InitiatingProcessAccountName),
+(DeviceEvents | where Timestamp > ago(30d) and DeviceId == device and ActionType == "ServiceInstalled" and (FileName has tool or tostring(AdditionalFields) has tool) | project Timestamp, Source="Service", ActionType, FileName, FolderPath, Origin="", Referrer="", Parent=InitiatingProcessFileName, ParentCommand=InitiatingProcessCommandLine, Account=InitiatingProcessAccountName)
+| order by Timestamp asc

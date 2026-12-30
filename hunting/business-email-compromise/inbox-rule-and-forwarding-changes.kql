@@ -1,0 +1,9 @@
+// inbox-rule-and-forwarding-changes | XDR | CloudAppEvents
+// Inbox rules, mailbox forwarding, permissions and transport rules. Read RawEventData for the destination address and rule conditions.
+let accountId = "<ACCOUNT_OBJECT_ID>";
+CloudAppEvents
+| where Timestamp > ago(30d) and AccountObjectId == accountId
+// A hidden inbox rule is often the first thing an attacker creates after a mailbox is taken.
+| where ActionType in ("New-InboxRule","Set-InboxRule","UpdateInboxRules","Set-Mailbox","Add-MailboxPermission","New-TransportRule","Set-TransportRule")
+| project Timestamp, ActionType, AccountDisplayName, IPAddress, CountryCode, UserAgent, RawEventData
+| order by Timestamp asc

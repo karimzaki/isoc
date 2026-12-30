@@ -1,7 +1,7 @@
 // incident-alert-evidence | Sentinel | SecurityIncident, SecurityAlert
-// New. Latest incident and alert snapshots; empty AlertIds may reflect connector/integration limitations. Use Defender case if appropriate.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// The latest version of one incident with its alerts. If the alert list is empty, open the case in the Defender portal.
 let incidentNumber = toint("<INCIDENT_NUMBER>");
+// Sentinel writes a new row for each change. Keep the newest one.
 let Incident = SecurityIncident | where TimeGenerated > ago(30d) and IncidentNumber == incidentNumber | summarize arg_max(TimeGenerated, *) by IncidentName;
 let Alerts = SecurityAlert | where TimeGenerated > ago(30d) | summarize arg_max(TimeGenerated, *) by SystemAlertId;
 Incident

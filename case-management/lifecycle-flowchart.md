@@ -1,4 +1,4 @@
-# SOC incident case lifecycle — workflow diagram
+# SOC incident case lifecycle: workflow diagram
 
 This is the proposed iSOC operating model. Adapt authority and priority thresholds to local governance. Incident phases may overlap; authorized emergency containment must not wait for completion of the diagram.
 
@@ -35,4 +35,4 @@ flowchart TD
 - [Task and escalation templates](templates.md)
 - [SecOps decision matrix](../secops-team/raci-and-authority.md)
 
-Reference: [Microsoft SAF — incident operations](https://learn.microsoft.com/security/zero-trust/security-adoption-discipline-security-operations-incidents).
+Reference: [Microsoft SAF: incident operations](https://learn.microsoft.com/security/zero-trust/security-adoption-discipline-security-operations-incidents).

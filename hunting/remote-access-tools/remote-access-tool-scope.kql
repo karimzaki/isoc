@@ -1,0 +1,8 @@
+// remote-access-tool-scope | XDR | DeviceProcessEvents
+// Every device that ran a listed remote access tool. The list is a starting point; remove the approved tool only after confirming the approved deployment.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where ProcessVersionInfoProductName has_any ("AnyDesk","TeamViewer","RustDesk","ScreenConnect","Splashtop","Atera") or FileName in~ ("AnyDesk.exe","TeamViewer.exe","rustdesk.exe","ScreenConnect.ClientService.exe","AteraAgent.exe")
+// FirstSeen shows where the tool appeared first.
+| summarize Events=count(), Accounts=make_set(AccountName,20), Paths=make_set(FolderPath,10), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceId, DeviceName, FileName, ProcessVersionInfoProductName
+| order by FirstSeen asc

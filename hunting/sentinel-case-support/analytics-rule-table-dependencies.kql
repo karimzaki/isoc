@@ -1,9 +1,9 @@
 // analytics-rule-table-dependencies | Azure Resource Graph | resources
-// Adapted from exact historic rule dependency query. Run in Resource Graph Explorer, not Log Analytics. Text matching cannot find all indirect function dependencies.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Run it in Azure Resource Graph Explorer, not in Logs. Lists the rules that read a table, before you filter the table or move it to cheaper storage. Tables used inside saved functions are not found.
 resources
 | where type =~ "microsoft.securityinsights/alertrules"
 | extend RuleName=tostring(properties.displayName), Enabled=tobool(properties.enabled), Query=tostring(properties.query)
+// Put the table that you want to change in this list.
 | where Query has_any ("AADNonInteractiveUserSignInLogs","DeviceNetworkEvents","DeviceFileEvents","CloudAppEvents")
 | project RuleName, Enabled, Query, resourceGroup
 | order by Enabled desc

@@ -1,4 +1,4 @@
-# Lateral movement — RDP, SMB and remote logons
+# Lateral movement: RDP, SMB and remote logons
 
 **Initial priority:** High (adjust to confirmed impact)  
 **MITRE ATT&CK:** T1021  

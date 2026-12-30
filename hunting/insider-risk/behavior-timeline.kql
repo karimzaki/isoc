@@ -1,6 +1,5 @@
 // behavior-timeline | XDR | DataSecurityBehaviors
-// New; summarized behavioral context; ActivityCount is not a count of unique files or proof of transfer.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Summarized behavior for one approved user. ActivityCount counts activities, not files.
 let target = "<APPROVED_USER_UPN>";
 DataSecurityBehaviors
 | where Timestamp > ago(30d) and AccountUpn =~ target

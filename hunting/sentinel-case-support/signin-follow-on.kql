@@ -1,6 +1,5 @@
 // signin-follow-on | Sentinel | SigninLogs, AADNonInteractiveUserSignInLogs
-// Reconstructed from prior failed-logon follow-up; inspect successful events after failures, without implying compromise.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// All sign-ins of one user in the three days around failed logons. Look for a success from the same address.
 let target = "<USER_UPN>";
 let start = ago(3d);
 union

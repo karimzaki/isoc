@@ -1,0 +1,8 @@
+// entra-signins-xdr | XDR | EntraIdSignInEvents
+// Interactive and non-interactive sign-ins without Sentinel. Replaces AADSignInEventsBeta. Requires Entra ID P2. ErrorCode is an integer; 0 is success.
+let target = "<USER_UPN>";
+EntraIdSignInEvents
+| where Timestamp > ago(7d) and AccountUpn =~ target
+// ErrorCode 0 is a successful sign-in.
+| project Timestamp, AccountUpn, Application, ResourceDisplayName, LogonType, ErrorCode, IPAddress, Country, ConditionalAccessStatus, AuthenticationRequirement, RiskLevelDuringSignIn, DeviceName, UserAgent, CorrelationId
+| order by Timestamp asc

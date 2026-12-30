@@ -1,7 +1,6 @@
 // windows-persistence-events | Sentinel | SecurityEvent
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
-// Event collection and policy determine coverage; review task/service creation events.
+// 4697 = service installed, 4698 = task created, 4702 = task updated. Service and task detail is in the service columns or EventData. The Sentinel Common event set includes 4697 and 4702 but not 4698; add 4698 to the data collection rule or use All events.
 SecurityEvent
 | where TimeGenerated > ago(7d) and EventID in (4697,4698,4702)
-| project TimeGenerated, Computer, Account, EventID, Activity
+| project TimeGenerated, Computer, SubjectAccount, EventID, Activity, ServiceName, ServiceFileName, ServiceAccount, EventData
 | order by TimeGenerated asc

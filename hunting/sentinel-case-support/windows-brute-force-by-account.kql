@@ -1,6 +1,5 @@
 // windows-brute-force-by-account | Sentinel | SecurityEvent
-// Reconstructed from previous 4625 rule design (1h/30 starting point). Scope source-account pairs; do not blindly exclude DCs/internal IPs.
-// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+// Many wrong passwords for one account from one address. 30 in one hour is a starting value. Do not exclude domain controllers without checking, because they can pass on logons from other systems.
 let threshold=30;
 SecurityEvent
 | where TimeGenerated > ago(1h) and EventID == 4625

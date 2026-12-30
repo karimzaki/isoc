@@ -1,9 +1,10 @@
 // file-activity-burst | XDR | DeviceFileEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // High file-change volume is a lead; installers, sync tools and backup agents can trigger it.
 DeviceFileEvents
 | where Timestamp > ago(24h)
 | where ActionType in ("FileCreated","FileModified","FileRenamed","FileDeleted")
+// Count different files per process in five minutes.
 | summarize Events=count(), UniqueFiles=dcount(strcat(FolderPath,"\\",FileName)), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceId, DeviceName, InitiatingProcessFileName, bin(Timestamp, 5m)
+// 100 is a starting value. Backup and sync programs also reach it.
 | where UniqueFiles >= 100
 | order by UniqueFiles desc

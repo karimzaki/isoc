@@ -1,5 +1,4 @@
 // identity-directory-pivot | XDR | IdentityDirectoryEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
 // Review identity directory operations around the incident; use exact action types from in-portal schema.
 let account = "<ACCOUNT_SID>";
 IdentityDirectoryEvents
