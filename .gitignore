@@ -1,0 +1,12 @@
+# Local secrets and generated artifacts
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.cred
+*.log
+secrets/
+output/
