@@ -2,6 +2,10 @@
 
 **Status:** Proposed operating standard; configure according to local policy and delegated authority. Roles are functions and can be combined in small teams. The case owner is accountable for progressing the case, not necessarily authorized to make every response decision.
 
+## Visual workflow
+
+[Open the incident case lifecycle flowchart](lifecycle-flowchart.md).
+
 ## Case lifecycle
 
 | Phase | Owner | Mandatory output | Next gate |
