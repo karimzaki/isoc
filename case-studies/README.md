@@ -10,3 +10,7 @@ These learning cases are based on prior investigation or analytic review pattern
 | [Repeated failed logons involving internal authentication systems](failed-logon-noise.md) | Anonymized reconstruction from historical analytics-rule review; not a confirmed intrusion | [KQL and runbook](../incident-response/password-spray-brute-force/README.md) |
 
 Use the [case handling SOP](../case-management/README.md), [closure standard](../case-management/closure-standard.md), and [case/task templates](../case-management/templates.md) in each exercise. All task owners are role placeholders; no actions here represent assignments in a real SOC.
+
+## Implementation scenario (not an incident outcome)
+
+- [Employee departure and risk-based data protection](employee-departure-monitoring.md) — derived from a previously discussed design, not a confirmed insider incident.

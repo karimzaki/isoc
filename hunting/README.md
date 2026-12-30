@@ -1,6 +1,6 @@
 # Investigation KQL catalog
 
-Each scenario contains two independent read-only KQL files. Copy only the selected file, replace <PLACEHOLDERS> within the investigation environment, and set the UTC time range to the incident. Defaults are relative windows and may be changed. Never commit live input values or query output.
+Each scenario contains independent read-only KQL files. Copy only the selected file, replace <PLACEHOLDERS> within the investigation environment, and set the UTC time range to the incident. Defaults are relative windows and may be changed. Never commit live input values or query output.
 
 - **XDR:** Microsoft Defender portal > Advanced Hunting; requires appropriate workload licensing, RBAC and telemetry. Uses Timestamp.
 - **Sentinel:** Microsoft Sentinel workspace Logs/Hunting; requires connected/retained tables. Uses TimeGenerated. In the unified Defender portal, verify accessible workspace and data source.
@@ -23,3 +23,8 @@ Each scenario contains two independent read-only KQL files. Copy only the select
 - [False positives, benign activity and detection tuning](false-positive-and-tuning/README.md)
 
 [Defender schema](https://learn.microsoft.com/defender-xdr/advanced-hunting-schema-tables) · [Azure Monitor tables](https://learn.microsoft.com/azure/azure-monitor/reference/tables/)
+
+## Additional libraries
+
+- [Insider risk investigation queries](insider-risk/README.md)
+- [Sentinel case support and cross-source operational queries](sentinel-case-support/README.md)

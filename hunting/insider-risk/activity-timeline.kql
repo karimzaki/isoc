@@ -1,0 +1,8 @@
+// activity-timeline | XDR | DataSecurityEvents
+// New; review the actual recorded activity, policy match, destination and sensitivity; no conclusion about intent.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<APPROVED_USER_UPN>";
+DataSecurityEvents
+| where Timestamp > ago(30d) and AccountUpn =~ target
+| project Timestamp, ActivityId, AccountObjectId, ActionType, Operation, ObjectName, ObjectSize, DeviceId, ExternalUrlDomains, SensitivityLabelId, DlpPolicyEnforcementMode, IrmPolicyMatchInfo
+| order by Timestamp asc

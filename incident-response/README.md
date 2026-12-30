@@ -27,6 +27,8 @@
 
 [Reporting template](../reporting/case-template.md)
 
+- [Insider risk and Purview data security](insider-risk/README.md)
+
 ## Case operations
 
 Use the [case handling SOP](../case-management/README.md), [closure standard](../case-management/closure-standard.md) and [anonymized case studies](../case-studies/README.md). Assign role-based tasks, confirm handoffs and record closure approvals in the case system.

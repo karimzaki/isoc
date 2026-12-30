@@ -1,0 +1,9 @@
+// identity-risk-dismissal | Sentinel | AADUserRiskEvents
+// Adapted from retrieved historical risk query. Use documented RiskState and treat the previously observed RiskDetail value as conditional, not guaranteed.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<USER_UPN>";
+AADUserRiskEvents
+| where TimeGenerated > ago(30d) and UserPrincipalName =~ target
+| where RiskState =~ "dismissed" or RiskDetail =~ "m365DAdminDismissedDetection"
+| project TimeGenerated, ActivityDateTime, LastUpdatedDateTime, UserPrincipalName, RiskEventType, RiskLevel, RiskState, RiskDetail, IpAddress, Id, RequestId
+| order by LastUpdatedDateTime asc

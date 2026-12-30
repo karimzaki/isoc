@@ -20,6 +20,13 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 | [Business email compromise and mailbox abuse](incident-response/business-email-compromise/README.md) | High | [KQL](hunting/business-email-compromise/README.md) |
 | [Domain controller attacks and suspicious directory replication](incident-response/directory-replication/README.md) | Critical | [KQL](hunting/directory-replication/README.md) |
 | [False positives, benign activity and detection tuning](incident-response/false-positive-and-tuning/README.md) | As assigned | [KQL](hunting/false-positive-and-tuning/README.md) |
+| [Insider risk and Purview data security](incident-response/insider-risk/README.md) | Risk-based | [KQL](hunting/insider-risk/README.md) |
+
+## Extended case-support queries and integrations
+
+- [Purview Insider Risk / XDR / Sentinel integration](integrations/insider-risk/README.md)
+- [Sentinel case-support and operational queries](hunting/sentinel-case-support/README.md)
+- [Departure monitoring scenario](case-studies/employee-departure-monitoring.md)
 
 ## SecOps team design and governance
 

@@ -1,0 +1,8 @@
+// cloud-context | XDR | CloudAppEvents
+// Adapted from earlier cloud-app investigations; verify supported ActionType values, operation result and business purpose.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<APPROVED_ACCOUNT_OBJECT_ID>";
+CloudAppEvents
+| where Timestamp > ago(7d) and AccountObjectId == target
+| project Timestamp, AccountObjectId, Application, ActionType, IPAddress, ObjectName, IsAdminOperation
+| order by Timestamp asc

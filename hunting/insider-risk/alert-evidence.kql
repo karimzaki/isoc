@@ -1,0 +1,9 @@
+// alert-evidence | XDR | AlertInfo, AlertEvidence
+// New; scope an existing IRM alert and related entities. Confirm ServiceSource in the alert rather than assuming a provider string.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let alertId = "<ALERT_ID>";
+AlertInfo
+| where Timestamp > ago(30d) and AlertId == alertId
+| project AlertId, AlertTime=Timestamp, Title, Severity, ServiceSource, DetectionSource
+| join kind=leftouter (AlertEvidence | where Timestamp > ago(30d) | project AlertId, EvidenceTime=Timestamp, EntityType, EvidenceRole, AccountUpn, DeviceId, RemoteIP, SHA1) on AlertId
+| order by EvidenceTime asc

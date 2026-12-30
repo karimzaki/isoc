@@ -1,0 +1,9 @@
+// signin-follow-on | Sentinel | SigninLogs, AADNonInteractiveUserSignInLogs
+// Reconstructed from prior failed-logon follow-up; inspect successful events after failures, without implying compromise.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<USER_UPN>";
+let start = ago(3d);
+union
+(SigninLogs | where TimeGenerated >= start and UserPrincipalName =~ target | project TimeGenerated, Source="Interactive", UserPrincipalName, IPAddress, ResultType, ConditionalAccessStatus, AppDisplayName, CorrelationId),
+(AADNonInteractiveUserSignInLogs | where TimeGenerated >= start and UserPrincipalName =~ target | project TimeGenerated, Source="Noninteractive", UserPrincipalName, IPAddress, ResultType, ConditionalAccessStatus, AppDisplayName, CorrelationId)
+| order by TimeGenerated asc

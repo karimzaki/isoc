@@ -1,0 +1,9 @@
+// external-removable-print | XDR | DataSecurityEvents
+// New from previously discussed endpoint DLP and departure-monitoring use cases. Location type 3 is removable; verify event details and authorization.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<APPROVED_USER_UPN>";
+DataSecurityEvents
+| where Timestamp > ago(30d) and AccountUpn =~ target
+| where isnotempty(ExternalUrlDomains) or DeviceDestinationLocationType == 3 or isnotempty(PrinterName)
+| project Timestamp, ActivityId, ActionType, DeviceId, ObjectName, SensitivityLabelId, DeviceDestinationLocationType, ExternalUrlDomains, RemovableMediaInfo, PrinterName, DlpPolicyEnforcementMode
+| order by Timestamp asc

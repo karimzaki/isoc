@@ -1,0 +1,11 @@
+// windows-brute-force-by-account | Sentinel | SecurityEvent
+// Reconstructed from previous 4625 rule design (1h/30 starting point). Scope source-account pairs; do not blindly exclude DCs/internal IPs.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let threshold=30;
+SecurityEvent
+| where TimeGenerated > ago(1h) and EventID == 4625
+| where SubStatus in~ ("0xC000006A","0xC0000064")
+| where isnotempty(IpAddress) and isnotempty(Account)
+| summarize Failures=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Hosts=make_set(Computer,20), LogonTypes=make_set(LogonType,10) by Account, IpAddress
+| where Failures >= threshold
+| order by Failures desc

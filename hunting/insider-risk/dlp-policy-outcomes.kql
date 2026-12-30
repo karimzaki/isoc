@@ -1,0 +1,10 @@
+// dlp-policy-outcomes | XDR | DataSecurityEvents
+// Adapted from prior DLP investigations; documented enforcement mode is not proof of subsequent transfer or final outcome.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<APPROVED_USER_UPN>";
+DataSecurityEvents
+| where Timestamp > ago(30d) and AccountUpn =~ target
+| where isnotempty(DlpPolicyMatchInfo)
+| extend Enforcement = case(DlpPolicyEnforcementMode==0,"None",DlpPolicyEnforcementMode==1,"Audit",DlpPolicyEnforcementMode==2,"Warn",DlpPolicyEnforcementMode==3,"Warn and bypass",DlpPolicyEnforcementMode==4,"Block",DlpPolicyEnforcementMode==5,"Allow","Unknown")
+| project Timestamp, ActivityId, ActionType, ObjectName, SensitivityLabelId, DlpPolicyMatchInfo, Enforcement, DlpPolicyRuleMatchInfo
+| order by Timestamp asc

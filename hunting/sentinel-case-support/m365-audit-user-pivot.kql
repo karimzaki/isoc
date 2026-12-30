@@ -1,0 +1,8 @@
+// m365-audit-user-pivot | Sentinel | OfficeActivity
+// New; Microsoft 365 audit activity by approved target. Review actual operation and ResultStatus; file events are not proof of disclosure.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<USER_UPN>";
+OfficeActivity
+| where TimeGenerated > ago(7d) and UserId =~ target
+| project TimeGenerated, OfficeWorkload, UserId, Operation, ClientIP, OfficeObjectId, ResultStatus
+| order by TimeGenerated asc

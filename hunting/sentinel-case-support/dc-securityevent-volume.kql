@@ -1,0 +1,7 @@
+// dc-securityevent-volume | Sentinel | SecurityEvent
+// Adapted from prior ingest analysis. Count by source, not necessarily unique underlying activity.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| summarize Events=count() by Computer, EventID, Activity
+| order by Events desc

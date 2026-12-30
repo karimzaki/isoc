@@ -1,0 +1,12 @@
+// identity-risk-feedback-audit | Sentinel | AuditLogs
+// Adapted from retrieved historical audit KQL. Search candidate operation names plus broad risk terms; use exact audit name and actor in original record.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let target = "<USER_UPN>";
+AuditLogs
+| where TimeGenerated > ago(30d)
+| where OperationName in~ ("DismissRisk","DismissUser","ConfirmSafe","ConfirmAccountSafe") or OperationName contains "risk" or OperationName contains "confirm safe"
+| mv-expand TargetResources
+| extend TargetUser=tostring(TargetResources.userPrincipalName), ActorUPN=tostring(InitiatedBy.user.userPrincipalName), ActorIP=tostring(InitiatedBy.user.ipAddress), ActorApp=tostring(InitiatedBy.app.displayName)
+| where TargetUser =~ target
+| project TimeGenerated, OperationName, ActorUPN, ActorIP, ActorApp, TargetUser, Result, CorrelationId
+| order by TimeGenerated asc

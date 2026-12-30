@@ -1,0 +1,8 @@
+// device-network-ioc | XDR | DeviceNetworkEvents
+// Adapted from exact historical IOC query; replace IP, retain observed connection type rather than asserting success.
+// Read-only reference draft. Replace placeholders in authorized workspace; adjust time range, check data coverage. Never commit query results.
+let ip = "<IP_ADDRESS>";
+DeviceNetworkEvents
+| where Timestamp > ago(7d) and RemoteIP == ip
+| summarize Events=count(), FirstSeenUTC=min(Timestamp), LastSeenUTC=max(Timestamp) by DeviceName, LocalIP, RemoteIP, RemotePort, ActionType, InitiatingProcessFileName
+| order by LastSeenUTC desc
