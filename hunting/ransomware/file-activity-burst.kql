@@ -1,5 +1,5 @@
 // file-activity-burst | XDR | DeviceFileEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
 // High file-change volume is a lead; installers, sync tools and backup agents can trigger it.
 DeviceFileEvents
 | where Timestamp > ago(24h)

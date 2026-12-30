@@ -1,0 +1,9 @@
+// inbox-rule-and-forwarding-changes | XDR | CloudAppEvents
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// Inbox rules, mailbox forwarding, permissions and transport rules. Read RawEventData for the destination address and rule conditions.
+let accountId = "<ACCOUNT_OBJECT_ID>";
+CloudAppEvents
+| where Timestamp > ago(30d) and AccountObjectId == accountId
+| where ActionType in ("New-InboxRule","Set-InboxRule","UpdateInboxRules","Set-Mailbox","Add-MailboxPermission","New-TransportRule","Set-TransportRule")
+| project Timestamp, ActionType, AccountDisplayName, IPAddress, CountryCode, UserAgent, RawEventData
+| order by Timestamp asc

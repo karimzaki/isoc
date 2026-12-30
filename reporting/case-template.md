@@ -2,9 +2,9 @@
 
 Do not populate this template with real identifiers in GitHub; complete it inside an authorized incident system.
 
-- Incident reference: <CASE_ID>
-- Detection title / source / priority: <VALUES>
-- UTC investigation window: <START_UTC> – <END_UTC>
+- Incident reference: `<CASE_ID>`
+- Detection title / source / priority: `<VALUES>`
+- UTC investigation window: `<START_UTC>` – `<END_UTC>`
 - Executive summary: observed behavior, confirmed outcome, business impact, next action.
 - Scope: affected entity types and count; evidence references stored securely in case system.
 - Timeline: UTC timestamp | evidence source | observed action | outcome | confidence.
@@ -17,11 +17,11 @@ Do not populate this template with real identifiers in GitHub; complete it insid
 
 ## Closure and task control
 
-- Assigned case owner: <ROLE>
-- Required reviewer/approver: <ROLE>
-- Task status and accepted evidence: <TASK_REFERENCES>
-- Escalations and decision authority: <SECURE_RECORD>
-- Closure approval and performed by: <SECURE_RECORD>
-- Reopen triggers: <CONDITIONS>
+- Assigned case owner: `<ROLE>`
+- Required reviewer/approver: `<ROLE>`
+- Task status and accepted evidence: `<TASK_REFERENCES>`
+- Escalations and decision authority: `<SECURE_RECORD>`
+- Closure approval and performed by: `<SECURE_RECORD>`
+- Reopen triggers: `<CONDITIONS>`
 
 [Closure standard](../case-management/closure-standard.md)

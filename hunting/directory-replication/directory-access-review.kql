@@ -1,7 +1,13 @@
 // directory-access-review | Sentinel | SecurityEvent
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
-// 4662 candidates require auditing/SACL coverage and event detail validation; not a DCSync detector.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// 4662 limited to the directory replication extended rights. Requires Directory Service Access auditing and a SACL. Domain controllers and the Entra Connect account replicate legitimately; validate each subject.
+let ReplicationRights = dynamic([
+    "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",  // DS-Replication-Get-Changes
+    "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",  // DS-Replication-Get-Changes-All
+    "89e95b76-444d-4c62-991a-0facbeda640c"   // DS-Replication-Get-Changes-In-Filtered-Set
+]);
 SecurityEvent
 | where TimeGenerated > ago(24h) and EventID == 4662
-| project TimeGenerated, Computer, SubjectAccount, Activity, EventData
-| order by TimeGenerated asc
+| where Properties has_any (ReplicationRights) or EventData has_any (ReplicationRights)
+| summarize Events=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by SubjectAccount, SubjectLogonId, Computer
+| order by FirstSeen asc

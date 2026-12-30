@@ -1,5 +1,5 @@
 // ip-signin-pivot | Sentinel | SigninLogs
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
 // Assess sign-in result, application and policy context for the IP.
 let ip = "<IP_ADDRESS>";
 SigninLogs

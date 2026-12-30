@@ -1,5 +1,5 @@
 // outbound-device-connections | XDR | DeviceNetworkEvents
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
 // Summarizes observed destinations, not byte transfer or proof of C2.
 let device = "<DEVICE_ID>";
 DeviceNetworkEvents

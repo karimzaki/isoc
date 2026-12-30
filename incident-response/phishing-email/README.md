@@ -16,6 +16,8 @@
 |---|---|---|
 | [message-delivery](../../hunting/phishing-email/message-delivery.kql) | XDR | EmailEvents |
 | [click-and-remediation](../../hunting/phishing-email/click-and-remediation.kql) | XDR | UrlClickEvents, EmailPostDeliveryEvents |
+| [attachment-hash-scope](../../hunting/phishing-email/attachment-hash-scope.kql) | XDR | EmailAttachmentInfo, EmailEvents |
+| [failed-authentication-delivered](../../hunting/phishing-email/failed-authentication-delivered.kql) | XDR | EmailEvents |
 
 ## Containment and escalation
 

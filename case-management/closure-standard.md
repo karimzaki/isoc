@@ -29,7 +29,7 @@ Do not use the same analyst as independent reviewer where policy or risk require
 | Internal verdict | Portal classification approach |
 |---|---|
 | Confirmed malicious | Select the supported true-alert/true-positive classification and appropriate threat determination |
-| Benign expected activity (detection accurate) | Use expected/benign or informational classification if available; retain actual behavior |
+| Benign expected activity (detection accurate) | Use *Informational, expected activity*; retain actual behavior |
 | False positive | Use false-alert/false-positive classification when the detection or interpretation is demonstrably incorrect |
 | Undetermined | Preserve uncertainty; use supported unknown/undetermined classification or maintain active state per policy |
 
