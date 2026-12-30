@@ -31,3 +31,7 @@ Use a secure case system. Record incident ID, UTC window, priority, observed beh
 [Runbook library](../incident-response/README.md) · [Case template](../reporting/case-template.md)
 
 Reference: [Microsoft incident operations](https://learn.microsoft.com/en-us/security/zero-trust/security-adoption-discipline-security-operations-incidents)
+
+## Case execution
+
+Apply the [case handling and task ownership SOP](../case-management/README.md) and [closure approval standard](../case-management/closure-standard.md) for every case. Review [anonymized examples](../case-studies/README.md) for practical handoff patterns.

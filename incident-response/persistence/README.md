@@ -31,3 +31,17 @@ Unauthorized changes remediated or approved as expected; verify no reappearance 
 - [SecurityEvent](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent)
 
 [General workflow](../README.md) · [Case template](../../reporting/case-template.md)
+
+## Case task ownership, escalation and closure
+
+| Role | Required task / evidence |
+|---|---|
+| Triage analyst | Qualify detection, assign priority and case owner; record source, UTC window and affected scope. |
+| Investigator (case owner) | Run linked queries, establish timeline, impact, verdict and evidence gaps. |
+| Endpoint + infrastructure owner | Verify unauthorized configuration, persistence scope and remediation outcome. |
+| Incident coordinator / SecOps lead | Escalate persistence on critical systems or reappearance. Track decision, delegated authority and acknowledgements. |
+| Assigned case owner | Verify closure gates and submit classification, determination and evidence for required approval. |
+
+**Closure authority:** follow [closure standard](../../case-management/closure-standard.md). Assigned case owner records closure after required reviewer approval and verified technical outcomes. Critical cases require coordinator alignment, SecOps lead operational approval and delegated residual-risk acceptance where applicable. Do not close unresolved material threats solely to meet a metric.
+
+[Case handling and task SOP](../../case-management/README.md) · [Task templates](../../case-management/templates.md)

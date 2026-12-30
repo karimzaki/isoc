@@ -26,3 +26,7 @@
 - [False positives, benign activity and detection tuning](false-positive-and-tuning/README.md)
 
 [Reporting template](../reporting/case-template.md)
+
+## Case operations
+
+Use the [case handling SOP](../case-management/README.md), [closure standard](../case-management/closure-standard.md) and [anonymized case studies](../case-studies/README.md). Assign role-based tasks, confirm handoffs and record closure approvals in the case system.

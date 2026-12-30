@@ -29,6 +29,13 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 - [Staffing and capability development](secops-team/staffing-and-roadmap.md)
 - [Service quality and performance measures](secops-team/metrics.md)
 
+## Case studies and analyst workflow
+
+- [Anonymized case studies](case-studies/README.md)
+- [Case handling and task ownership SOP](case-management/README.md)
+- [Closure and approval standard](case-management/closure-standard.md)
+- [Case and task templates](case-management/templates.md)
+
 ## Operational standards
 
 - [Investigation and evidence handling](incident-response/README.md)
