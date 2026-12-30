@@ -6,6 +6,13 @@ The scenarios are general examples. There is no customer data here: no real user
 
 **New here?** Open the runbook that matches your alert, follow its steps, and run the KQL linked beside it. Then use the case template to record what you found.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Investigation catalog
 
 | Runbook | Initial priority (adjust to impact) | Queries |
