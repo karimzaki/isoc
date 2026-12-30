@@ -1,50 +1,44 @@
-# Phishing alert that exposed an unauthorized remote access tool
+# Behind the alert: a remote access tool nobody approved
 
-**Source type:** Anonymized reconstruction from an incident investigation; final evidence was still being collected. Anonymized learning reference; not a copy of the original incident record.
+Defender blocks a phishing file, so the alert looks finished. The same device timeline also shows a remote access tool with active connections, and no alert for it.
 
-## What was reported
+## What you may see
 
-Defender blocked three HTML phishing files on the device of a high-value user. The timeline also showed a remote access tool with outbound and inbound connections. The user did not recognize it.
+- A blocked phishing alert on a computer
+- A remote access program such as a remote support tool in the timeline
+- The user or the service desk does not know why it is there
 
-## Evidence
+## What to check
 
-| Observation | Assessment |
+| Question | Where to look | What it tells you |
+|---|---|---|
+| Is the tool approved? | The approved software list and the service desk | Many of these tools are legal, so antivirus may not alert |
+| When was it installed, and by whom? | Install event 7045, uninstall registry key, parent process | User, support or attacker |
+| Did someone connect in? | The tool's own logs, and [device connections](../hunting/command-and-control/outbound-device-connections.kql) | Installed and used are different risks |
+| Does it start by itself? | [Persistence events](../hunting/persistence/windows-persistence-events.kql) | A service gives lasting access |
+| Where else is it? | Software inventory, for all devices | One computer or many |
+
+## How to decide
+
+| If you find | Then |
 |---|---|
-| Phishing files detected and prevented | Contained, but not the main risk |
-| Files sat in a retired mail app's attachment folder | They arrived as email attachments; the app re-synced them, which explains repeat detections |
-| Remote access tool active and not recognized by the user | Unauthorized remote access; priority raised |
-| Tool connected shortly after the device woke | Consistent with an installed service that starts automatically |
-| Files flagged as possibly packed | Path and naming matched a phone backup; likely benign once the writing process was verified |
-| Service queries and password policy commands as SYSTEM | Likely operating system or agent activity; parent process needed to confirm |
+| Approved tool, known support session | Record it and close |
+| Not approved, installed by the user, no session | Remove it and explain the rule |
+| Unknown installer or unknown session | Treat as unauthorized access. Isolate the device |
 
-## What misled the investigation
+## What to do
 
-- **The alert title.** The prevented phishing files drew attention first. The unalerted tool mattered more.
-- **Volume.** Hundreds of rows were routine system activity. Filtering on children of the tool, and on unusual parent processes, reduced the noise.
-- **Hash blocking.** Blocking hashes of files already detected adds little. Finding the delivery mailbox and other recipients adds more.
+1. Isolate the device. Keep it switched on and collect the evidence before cleaning.
+2. Revoke sessions and check MFA methods, inbox rules and consents.
+3. Search all devices for the same tool.
+4. Rebuild the device after the evidence is safe.
+5. Allow one approved support tool and block the others.
 
-## Resolution
+## Lessons
 
-| Security team | Service desk |
-|---|---|
-| Isolate the device and collect evidence before cleanup | Give the user a replacement device; keep the original powered on |
-| Contain the identity and review MFA methods, inbox rules and consents | Re-register MFA with the user in person |
-| Identify the installer, install time and any file transfers | Reimage after evidence release |
-| Scope the tool and phishing files across the tenant | Remove the retired mail app |
-| Block unapproved remote access tools | Confirm the approved support tool with users |
+- An alert tells you where to start. It does not tell you where to stop.
+- A blocked file is finished work. Activity without an alert may not be.
 
-## Closure
+[Remote access tools runbook](../incident-response/remote-access-tools/README.md) · [Ready rule: unapproved-remote-access-tool](../detections/unapproved-remote-access-tool.kql)
 
-**Verdict:** True positive, unauthorized remote access.  
-**Required before closing:** installer and session evidence reviewed or recorded as a gap, delivery mailbox identified, identity checks clean, device rebuilt.  
-**Recorded state:** verdict and containment plan agreed. The installer, delivery mailbox and formal closure are not in the retained record.
-
-## Lessons learned
-
-- Review the full device timeline around an alert, including activity with no alert.
-- A personal phone backup on a corporate device raises the impact of any remote access. Record it as a separate data governance issue.
-- If installation predates hunting retention, use the uninstall registry key, System log event 7045 and the tool's own logs.
-
-[Runbook](../incident-response/remote-access-tools/README.md) · [Candidate detection](../detections/unapproved-remote-access-tool.kql)
-
-[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

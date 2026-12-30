@@ -1,43 +1,43 @@
-# Recurring threat-intelligence IP matches
+# The same bad IP address, every day
 
-**Source type:** Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.
+A threat intelligence rule matches the same address again and again. The team wants to switch the rule off. Improve it first.
 
-## Observations reported in prior review
+## What you may see
 
-- A public IP with anonymous-network context repeatedly matched a TI detection.
-- Rule logic and the possibility of disabling the detection were reviewed.
+- The same IP address in many alerts
+- The address belongs to an anonymous network, a hosting company or a shared service
+- No clear effect in your environment
 
-## Triage and working verdict
+## What to check
 
-Recurring reputation-based matches warranted investigation; the retained summary does not establish malicious tenant activity or a justified suppression decision.
-
-## Investigation and task plan (proposed workflow)
-
-| Assigned function | Task | Completion evidence |
+| Question | Where to look | What it tells you |
 |---|---|---|
-| Triage | Identify match source, role and recurrence. | Indicator role and affected telemetry surface. |
-| TI analyst / investigator | Validate dated intelligence and correlate tenant activity. | Confidence, actual event outcomes and impact. |
-| Detection engineer | Assess grouping, thresholds and bounded exclusion proposal. | Historical test, missed-detection risk and expiry. |
-| SecOps lead | Approve or reject changes based on evidence. | Documented risk review and decision. |
+| Which log matched? | The rule query | A sign-in, a firewall entry and a device connection mean different things |
+| Which direction? | [Endpoint pivot](../hunting/ioc-threat-intelligence/ip-endpoint-pivot.kql) | Outbound from your computer is more serious than an inbound scan |
+| Did anything succeed? | [Sign-in pivot](../hunting/ioc-threat-intelligence/ip-signin-pivot.kql) | Failed attempts are common noise |
+| How old is the indicator? | First seen, last seen and expiry | An old address may have a new owner |
 
-Run the scenario's [investigation queries](../hunting/ioc-threat-intelligence/README.md) inside the approved environment. No real values or results are stored here.
+## How to decide
 
-## Escalation
+| If you find | Then |
+|---|---|
+| Only failed or blocked attempts | Change the rule so that it needs a success |
+| A successful sign-in | Start the identity runbook |
+| A computer connects out to it | Start the endpoint investigation |
+| The indicator is old | Expire it and keep it for hunting only |
 
-Credible successful suspicious access or execution routes to incident coordinator and technical owner. Rule changes route to detection engineering and approval, not directly to closure.
+## What to do
 
-## Evidence gaps
+1. Group matches by address, so one source makes one incident.
+2. Filter on the result: success, or right password stopped at MFA.
+3. Give every indicator an end date.
+4. If you must exclude an address, add an owner and a review date.
 
-Actual indicator, geolocation, organization and event details omitted. Reputation alone cannot determine whether traffic was expected, malicious or shared infrastructure.
+## Lessons
 
-## Closure decision and accountable roles
+- A match with a list is a clue. It is not proof of an attack.
+- Repair a noisy rule before you remove it.
 
-If corroboration supports benign expected activity, delegated reviewer approves closure; if evidence is inconclusive, document gaps and keep monitoring or follow formal undetermined closure policy. Case owner records disposition; rule changes remain separately reviewed.
+[Threat intelligence runbook](../incident-response/ioc-threat-intelligence/README.md) · [How to tune these rules](https://github.com/karimzaki/microsoft-sentinel/blob/main/analytics-rules/tuning-tor-and-ioc-rules.md)
 
-The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
-
-## Lessons learned
-
-Never disable a detection solely because an indicator repeats or is associated with shared infrastructure.
-
-[Runbook](../incident-response/ioc-threat-intelligence/README.md) · [Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

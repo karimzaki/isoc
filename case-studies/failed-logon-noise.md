@@ -1,53 +1,44 @@
-# Repeated failed logons involving internal authentication systems
+# Failed logons that come from your own servers
 
-**Source type:** Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.
+A rule for failed logons fires all day, and the source is an internal server or a domain controller. The cause is often an old saved password, but check before you exclude anything.
 
-## Observations reported in prior review
+## What you may see
 
-- A Windows failed-logon detection used invalid-account and incorrect-password failure indicators.
-- Internal addresses and domain controllers featured in recurring alerts; improved analytic logic was requested.
+- Many events 4625 or 4771 with internal addresses
+- Domain controllers shown as the source
+- The same few accounts at regular times
 
-## Triage and working verdict
+## What to check
 
-Recurring credential failures were observed as a detection problem. A specific root cause or actual case closure cannot be confirmed from the summary.
-
-## Investigation and task plan (proposed workflow)
-
-| Assigned function | Task | Completion evidence |
+| Question | Where to look | What it tells you |
 |---|---|---|
-| Triage | Review event source, code, logon type, account distribution and status. | Initial source-role assessment and scope. |
-| Investigator | Check account/host history, successes after failures and approved service activity. | Evidence-backed explanation or attack hypothesis. |
-| AD/endpoint owner | Validate source attribution and expected jobs or credential changes. | Supporting technical evidence. |
-| Detection engineer | Test thresholds and narrowly scoped exclusions. | Historical comparison, effect on detection coverage and rollback. |
+| Who really sent the logon? | Workstation name, source address, logon process | A domain controller often only records the failure |
+| Why did it fail? | The substatus code: `0xC000006A` is a wrong password, `0xC0000064` is an unknown user | A wrong password and guessed names are different problems |
+| Is there a pattern? | [Windows failed logons](../hunting/password-spray-brute-force/windows-failed-logons.kql) | Every few minutes suggests a service or a task |
+| Did one succeed later? | 4624 for the same account and source | Success after failures raises the priority |
+| Was a password changed lately? | Events 4723 and 4724 | Old saved passwords fail after a change |
 
-Run the scenario's [investigation queries](../hunting/password-spray-brute-force/README.md) inside the approved environment. No real values or results are stored here.
+## How to decide
 
-## Escalation
+| If you find | Then |
+|---|---|
+| One account, regular times, known server | Update the saved password in the service or task |
+| Many accounts from one source | Treat as password spray |
+| Success after many failures | Investigate the account and the source now |
 
-Many affected identities, unauthorized successful logons or privileged account impact escalate to coordinator/identity owner. Recurring expected activity alone goes to detection tuning.
+## What to do
 
-## Evidence gaps
+1. Alert on a pattern, for example 10 failures or 5 different users from one source in 15 minutes.
+2. Compare substatus codes without case sensitivity.
+3. Match the time window to how often the rule runs, so it does not count events twice.
+4. Raise the severity when a success follows the failures.
+5. Add 4771 and 4776 for domain controllers. Prefer Defender for Identity where its sensor is installed.
 
-The event-recording system may be an intermediary; source endpoint, account behavior, legitimate services and successful follow-on logons must be validated before tuning.
+## Lessons
 
-## Closure decision and accountable roles
+- An internal address is not proof that the activity is safe.
+- Repair the cause. An exclusion hides the next attack too.
 
-Do not close automatically because IPs are internal. Assigned investigator presents expected-behavior evidence or supported attack verdict; delegated senior reviewer approves uncertain cases. Case owner closes after review and tracks the rule change separately.
+[Password spray runbook](../incident-response/password-spray-brute-force/README.md) · [Ready rule: failed-logon-pattern](../detections/failed-logon-pattern.kql)
 
-**Rule changes developed after the review:**
-
-- Alert on a pattern (10 failures, or 5 distinct users, from one source in 15 minutes) instead of every failed logon.
-- Compare substatus values without case sensitivity; the original filter could miss bad-password events.
-- Match the failure window to the run frequency. Overlapping time bins had caused duplicate alerts.
-- Raise severity when the same account succeeds after failures from the same source.
-- Add 4771 and 4776 coverage for domain controllers, and prefer Defender for Identity where sensors are installed.
-
-The result is the [failed-logon-pattern](../detections/failed-logon-pattern.kql) candidate rule.
-
-The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
-
-## Lessons learned
-
-Differentiate internal address, DC recording the failure, actual client, account and stale credentials; exclude only with evidence.
-
-[Runbook](../incident-response/password-spray-brute-force/README.md) · [Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

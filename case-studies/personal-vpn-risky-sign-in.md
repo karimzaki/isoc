@@ -1,38 +1,42 @@
-# Risky sign-in caused by a personal VPN
+# A risky sign-in from a personal VPN
 
-**Source type:** Anonymized reconstruction from a completed investigation. Anonymized learning reference; not a copy of the original incident record.
+Many people use a VPN on their own phone or computer. To Entra ID, it looks like a sign-in from an unknown place.
 
-## What was reported
+## What you may see
 
-Entra ID Protection raised an unfamiliar sign-in risk from an unapproved location. The device was personal and protected by app protection policies, not enrolled or onboarded to endpoint detection.
+- Unfamiliar sign-in properties or an anonymous IP address
+- A personal device that is not enrolled
+- The user says "I use a VPN"
 
-## Evidence
+## What to check
 
-The risk policy acted before an administrator confirmed the event. Access was blocked before any resource was reached. The user confirmed using a personal VPN. No access from the address was found in collaboration logs.
-
-## Response actions reviewed
-
-| Proposed action | Decision | Reason |
+| Question | Where to look | What it tells you |
 |---|---|---|
-| Disable the account | Not required | Automated remediation had already acted and was verified |
-| Isolate and rebuild the device | Not applicable | Personal device with no endpoint sensor |
-| Contact the user | Done | Confirmed VPN use |
-| Block the source address | Done | Low lasting value; VPN addresses are shared and change |
-| Check for data access from the address | Done | None found |
-| Remove MFA methods | Not required | No evidence of compromise |
+| Did it succeed? | Sign-in result and Conditional Access result | A blocked sign-in needs less work |
+| Do the logs support the user? | Same device type, application and hours as before | A statement alone is not evidence |
+| Was data opened from that address? | Audit logs for mail and files | Whether there is any impact |
+| What did automation do already? | Risk policy result and risk state | Avoid doing the same step twice |
 
-## Closure
+## How to decide
 
-**Verdict:** Recorded by the team as a false positive. The detection was accurate, so *Informational, expected activity* fits the [closure standard](../case-management/closure-standard.md) better.  
-**Required before closing:** user confirmation supported by logs, no resource access, risk state updated with a reason.  
-**Recorded state:** actions completed and reported.
+| If you find | Then |
+|---|---|
+| VPN confirmed, logs agree, no access | Close as expected activity |
+| User does not know the sign-in | Treat the password as exposed |
+| Access to data from an unknown address | Start the identity runbook |
 
-## Lessons learned
+## What to do
 
-- Match actions to the device type. Isolation needs an onboarded device.
-- A user statement needs log support before closure.
-- Check what automation has already done before repeating it.
+1. Confirm with the user through a known channel, not by replying to the suspicious message.
+2. Update the risk state and write the reason.
+3. Explain the rule for VPN use on personal devices.
+4. Let the risk policy do the work. Blocking one VPN address does not last.
 
-[Identity runbook](../incident-response/identity-compromise/README.md)
+## Lessons
 
-[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+- Choose actions that fit the device. You cannot isolate a phone that is not onboarded.
+- The alert was correct and the activity was harmless. That is not a false positive.
+
+[Identity compromise runbook](../incident-response/identity-compromise/README.md)
+
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

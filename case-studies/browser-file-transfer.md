@@ -1,45 +1,46 @@
-# Suspicious browser file activity and external transfer
+# A file left through the browser: was it allowed?
 
-**Source type:** Anonymized reconstruction from prior incident review. Anonymized learning reference; not a copy of the original incident record.
+Data protection tools often report that a browser opened a file. That is not the same as an upload, and an upload is not the same as a leak. This page separates the three.
 
-## Observations reported in prior review
+## What you may see
 
-- A browser-file event was detected by Microsoft security telemetry.
-- An external transfer of prototype material was disclosed by the user during review; this was a statement, not independent confirmation of content or authorization.
-- Endpoint scans and a destination restriction were reported as completed; no equivalent third-party endpoint alert was reported.
+- An alert for browser access to a sensitive file
+- Traffic to a file sharing or personal storage site at about the same time
+- A user who says the transfer was for work
 
-## Triage and working verdict
+## What to check
 
-Observed transfer-related activity with reported business purpose; sensitive-content exposure and authorization were not independently established from the retained summary. No final incident disposition is asserted.
-
-## Investigation and task plan (proposed workflow)
-
-| Assigned function | Task | Completion evidence |
+| Question | Where to look | What it tells you |
 |---|---|---|
-| Triage | Validate alert type and assign investigator. | Exact event type, timestamps and initial scope in case system. |
-| Investigator | Correlate file/network/cloud activity; verify reported purpose. | Timeline, observed outcomes, evidence gaps and scope. |
-| Endpoint owner | Validate endpoint scans and process activity. | Scan outcome, device timeline and remediation status. |
-| Data security / business owner | Determine sensitivity and authorization; assess disclosure. | Documented data classification and approval or unresolved exposure. |
-| Network owner | Validate approved destination restriction and impact. | Enforcement evidence and monitoring status. |
+| Did the file leave? | Endpoint DLP activity, [device pivots](../hunting/data-exfiltration/device-network-and-file-pivots.kql), proxy logs | Opening a file is not an upload. Look for an upload event or sent bytes. |
+| What was in it? | Sensitivity label and sensitive information types | How serious the case is |
+| Was it allowed? | The data owner, not only the user | A business reason needs an approval |
+| Where did it go? | Destination and account type | A partner site and a personal account are different risks |
+| Is there more? | [Cloud file activity](../hunting/data-exfiltration/cloud-file-activity.kql), before and after the alert | One file or a pattern |
 
-Run the scenario's [investigation queries](../hunting/data-exfiltration/README.md) inside the approved environment. No real values or results are stored here.
+## How to decide
 
-## Escalation
+| If you find | Then |
+|---|---|
+| No upload | Close as expected activity and note the evidence |
+| Upload, approved by the data owner | Close, and offer a safer way to share |
+| Upload, not approved | Treat as a data incident. Involve privacy and legal |
+| You cannot prove it either way | Say so. Do not write that no data left |
 
-Route to data security and network owners on credible transfer; involve privacy/legal if sensitive disclosure is suspected. Escalate if material impact or unresolved access requires authority.
+## What to do
 
-## Evidence gaps
+1. Keep the file activity and network evidence.
+2. Ask the user a neutral question: what was the task?
+3. Ask the data owner about sensitivity and approval.
+4. If it was not approved, ask the receiver to delete the file and confirm it in writing.
+5. Close the gap: a DLP rule for that data type, and an approved sharing method.
 
-Detection of browser activity does not by itself confirm successful upload or sensitive content. Scan execution and reported absence of another vendor alert do not establish clean outcome or comparative efficacy.
+## Lessons
 
-## Closure decision and accountable roles
+- Opened, uploaded and leaked are three different findings.
+- A clean antivirus scan says nothing about data loss.
+- People use unsafe tools when the safe one is hard to find.
 
-Assigned investigator submits disposition and evidence. SecOps lead reviews; case owner closes only after transfer outcome, scope and risk are adequately addressed or a properly authorized exception is recorded. If sensitivity or authorization is unresolved, maintain open/undetermined status unless policy permits risk-reviewed closure.
+[Data exfiltration runbook](../incident-response/data-exfiltration/README.md)
 
-The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
-
-## Lessons learned
-
-Distinguish browser event, upload, content exposure, policy enforcement and endpoint protection response.
-
-[Runbook](../incident-response/data-exfiltration/README.md) · [Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

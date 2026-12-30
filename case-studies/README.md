@@ -1,22 +1,31 @@
-# Anonymized SOC case studies
+# SOC scenarios
 
-These learning cases are based on prior investigation or analytic review patterns, intentionally generalized. No customer identifiers, users, actual file names, IPs, domains, dates, devices, evidence exports or incident IDs are retained. Reported observations are distinguished from proposed investigation steps. Historical disposition is not invented; where evidence is incomplete, closure is explicitly conditional.
+Ten situations that many security teams meet. Each page gives the signs, the checks, how to decide, what to do, and the lesson. Use them for training or during a live alert.
 
-| Case | Source type | Runbook |
+They are general examples. They do not describe a specific organization or person.
+
+| Scenario | The question it answers | Runbook |
 |---|---|---|
-| [Suspicious browser file activity and external transfer](browser-file-transfer.md) | Anonymized reconstruction from prior incident review | [KQL and runbook](../incident-response/data-exfiltration/README.md) |
-| [Identity risk following a password change](identity-risk-password.md) | Anonymized reconstruction from prior identity incident review | [KQL and runbook](../incident-response/identity-compromise/README.md) |
-| [Recurring threat-intelligence IP matches](recurring-ti-indicator.md) | Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.| [KQL and runbook](../incident-response/ioc-threat-intelligence/README.md) |
-| [Repeated failed logons involving internal authentication systems](failed-logon-noise.md) | Based on the review of an alert rule. Details are changed, and no intrusion was confirmed.| [KQL and runbook](../incident-response/password-spray-brute-force/README.md) |
-| [Password reset that never reached the cloud](reset-password-not-synced.md) | Completed investigation; formal closure not retained | [Password spray](../incident-response/password-spray-brute-force/README.md) |
-| [Password spray raised as a software exploit alert](spray-mislabelled-as-exploit.md) | Completed investigation; blocked, no impact | [Password spray](../incident-response/password-spray-brute-force/README.md) |
-| [Unauthorized remote access tool](unauthorized-remote-access-tool.md) | Confirmed incident; final evidence not retained | [Remote access tools](../incident-response/remote-access-tools/README.md) |
-| [Foreign sign-ins caused by a home network](home-network-foreign-egress.md) | Completed investigation; benign | [Identity](../incident-response/identity-compromise/README.md) |
-| [Risky sign-in caused by a personal VPN](personal-vpn-risky-sign-in.md) | Completed investigation; benign | [Identity](../incident-response/identity-compromise/README.md) |
-| [Email delivered after failing authentication](failed-email-authentication-delivered.md) | Completed investigation; control required | [Phishing](../incident-response/phishing-email/README.md) |
+| [Email failed authentication and still arrived](failed-email-authentication-delivered.md) | Why was it delivered? | [Open](../incident-response/phishing-email/README.md) |
+| [Password was reset, but the old one still works](reset-password-not-synced.md) | Did the new password reach the cloud? | [Open](../incident-response/password-spray-brute-force/README.md) |
+| [Risk alert after a password change](identity-risk-password.md) | Repair, or part of the attack? | [Open](../incident-response/identity-compromise/README.md) |
+| [Alert title names the wrong attack](spray-mislabelled-as-exploit.md) | What does the rule really test? | [Open](../incident-response/password-spray-brute-force/README.md) |
+| [Failed logons from your own servers](failed-logon-noise.md) | Old saved password, or an attack? | [Open](../incident-response/password-spray-brute-force/README.md) |
+| [The same bad IP address every day](recurring-ti-indicator.md) | Repair the rule or switch it off? | [Open](../incident-response/ioc-threat-intelligence/README.md) |
+| [User at home, sign-in from another country](home-network-foreign-egress.md) | Laptop, network or stolen session? | [Open](../incident-response/identity-compromise/README.md) |
+| [Risky sign-in from a personal VPN](personal-vpn-risky-sign-in.md) | When can I close it? | [Open](../incident-response/identity-compromise/README.md) |
+| [Remote access tool nobody approved](unauthorized-remote-access-tool.md) | What else is on the timeline? | [Open](../incident-response/remote-access-tools/README.md) |
+| [A file left through the browser](browser-file-transfer.md) | Opened, uploaded or leaked? | [Open](../incident-response/data-exfiltration/README.md) |
 
-Use the [case handling SOP](../case-management/README.md), [closure standard](../case-management/closure-standard.md), and [case/task templates](../case-management/templates.md) in each exercise. All task owners are role placeholders; no actions here represent assignments in a real SOC.
+## Data protection design
 
-## Implementation scenario (not an incident outcome)
+- [When an employee leaves](employee-departure-monitoring.md): how HR, security and data owners work together.
 
-- [Employee departure and risk-based data protection](employee-departure-monitoring.md): a design, not a confirmed insider incident.
+## Use a scenario for training
+
+1. Read only *What you may see*.
+2. Write down your first three checks.
+3. Compare them with the page.
+4. Agree how your team would close it, using the [closure standard](../case-management/closure-standard.md).
+
+[Case workflow](../case-management/README.md) · [Templates](../case-management/templates.md) · [Repository home](../README.md)

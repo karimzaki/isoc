@@ -1,51 +1,43 @@
-# Foreign sign-ins caused by a home network
+# The user is at home, but the sign-in is from another country
 
-**Source type:** Anonymized reconstruction from a completed investigation. Anonymized learning reference; not a copy of the original incident record.
+A managed laptop can use a network that nobody manages. A home router with a VPN or proxy can send part of the traffic through another country.
 
-## What was reported
+## What you may see
 
-An alert reported a successful sign-in from an untrusted IP. The user was working from home, in an approved country, on a managed and compliant device.
+- A foreign sign-in from a compliant company device
+- Normal and foreign addresses for the same device at almost the same time
+- No VPN program on the laptop
 
-## Evidence
+## What to check
 
-| Test | Result |
+| Question | Where to look | What it tells you |
+|---|---|---|
+| Same device in both places? | Device ID in the sign-in logs | The same device ID suggests a network cause, not a second person |
+| Is there a VPN on the laptop? | Network adapters and installed software | Laptop or network |
+| Does it follow the network? | Test with mobile data, then with the home network | If the foreign address appears only at home, the home network is the cause |
+| Is the account clean? | Risk, MFA changes, inbox rules, file access | Whether you can close it |
+
+## How to decide
+
+| If you find | Then |
 |---|---|
-| Compare sign-ins by second | The same device used the normal home address and a foreign hosting address at the same time |
-| Conditional Access result | Most foreign sign-ins were blocked with 53003; a few had no location policy applied and succeeded |
-| DNS lookups through two resolvers | Both returned Microsoft addresses |
-| Network adapters on the device | No VPN adapter |
-| Path and exit address tests with different DNS servers | The foreign exit remained |
-| User's phone on mobile data, then on the home network | Foreign addresses disappeared, then returned |
-| Risk, MFA changes, post-sign-in activity | Nothing suspicious |
+| Foreign address only on the home network, account clean | Expected activity. Explain it to the user |
+| Foreign address on every network | Look at the laptop: VPN, proxy settings, browser extensions |
+| Different device ID | Treat as a possible stolen session or password |
 
-## What misled the investigation
+## What to do
 
-The first case note blamed the filtering DNS service. The lookup test disproved it: Entra records the address that connects, not the DNS answer. The note was corrected. Mark a cause as a hypothesis until a test could have proved it wrong.
+1. Ask the user to remove the VPN or proxy from the home router, or to use the company connection.
+2. Do not put the foreign address on an allow list. Other people share it.
+3. Find sign-ins that the location policy did not cover.
+4. Consider the compliant network check in Global Secure Access. It is stronger than a country rule.
 
-## Root cause
+## Lessons
 
-Equipment on the home network sent part of the traffic through a foreign exit. The switch between home network and mobile data isolated the cause to that network. The exact device setting was inferred, not confirmed.
+- Change one thing at a time.
+- A cause is only a theory until a test could have proved it wrong.
+- Entra ID records the address that connects. A DNS service alone does not change it.
 
-## Resolution
+[Identity compromise runbook](../incident-response/identity-compromise/README.md) · [Compliant network check](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network)
 
-1. Ask the user to remove the VPN or proxy from the home equipment, or to use the corporate VPN.
-2. Do not add the hosting addresses to an allow list; they are shared.
-3. No password or MFA reset was needed.
-4. Review sign-in types that the location policy did not cover.
-5. Evaluate the Global Secure Access compliant network check as a stronger signal than country.
-
-## Closure
-
-**Verdict:** Benign. Use *Informational, expected activity*: the detection was accurate and the activity was legitimate.  
-**Required before closing:** user confirmation, device compliance, clean post-sign-in activity, and a test that isolates the cause.  
-**Recorded state:** no compromise, cause isolated to the home network.
-
-## Lessons learned
-
-- A managed device does not rule out an unmanaged network path.
-- Changing one variable at a time settled in minutes what log review could not.
-- "Successful" in an alert title can refer to a few sign-ins among many blocked ones.
-
-[Identity runbook](../incident-response/identity-compromise/README.md) · [Compliant network check](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network)
-
-[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

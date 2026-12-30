@@ -1,52 +1,44 @@
-# Password reset that never reached the cloud
+# The password was reset, but the old one still works
 
-**Source type:** Anonymized reconstruction from a completed investigation. Anonymized learning reference; not a copy of the original incident record.
+In a hybrid company, a reset in Active Directory does not always reach Entra ID. During an attack, that leaves the exposed password active in the cloud.
 
-## What was reported
+## What you may see
 
-An account was under password spray. An administrator reset its password on-premises. Hours later, the sign-in log showed one attempt with the correct password.
+- A user is under password attack and the password was reset on-premises
+- A later cloud sign-in shows that the password was correct
+- The sign-in still fails with 50053, because Smart Lockout or a block of the address stopped it
 
-## Evidence
+## What to check
 
-| Observation | Meaning |
+| Question | Where to look | What it tells you |
+|---|---|---|
+| Did the cloud get the new password? | `LastPasswordChangeDateTime` in Entra ID | It must be newer than the reset |
+| How was the reset done? | Ask about **User must change password at next logon** | That option makes a temporary password. By default it is not synchronized |
+| Did anyone enter? | Result 0 from unknown sources, and MFA interruptions | Exposed password or compromised account |
+| Who else is affected? | [correct-password-not-completed](../hunting/password-spray-brute-force/correct-password-not-completed.kql) | Other users with exposed passwords |
+
+## How to decide
+
+| If you find | Then |
 |---|---|
-| Password step succeeded, final result 50053 | The password was correct, but Smart Lockout stopped the sign-in. No session was issued. |
-| `LastPasswordChangeDateTime` in Entra ID was older than the reset | The cloud still held the previous password. |
-| The reset used **User must change password at next logon** | The administrator confirmed this. Entra Connect does not synchronize temporary passwords by default. |
-| The user had not yet signed in on-premises | No permanent password existed to synchronize. |
-| Later attempts returned an invalid password | The attacker was still guessing and may not have known the earlier match. |
+| The cloud date is older than the reset | The old password may still work. Reset again |
+| The right password was used, but no session was issued | The password is exposed. The account was not entered |
+| Any success from an unknown source | Start full account containment |
 
-## What misled the investigation
-
-- **Mixed time zones.** One export column was local time and a nested field was UTC. The first timeline put the correct guess on the wrong side of the reset. Convert everything to UTC before drawing a conclusion.
-- **Missing Conditional Access result.** The policy showed *not applied*, which first looked like missing MFA. MFA was enforced; Conditional Access had not been reached because the sign-in stopped at lockout.
-
-## Root cause
-
-The reset created a temporary password that did not synchronize. The exposed password stayed valid in Entra ID until a synchronized reset replaced it.
-
-## Resolution
+## What to do
 
 1. Disable the account in Active Directory, synchronize, and revoke sessions.
 2. Reset again with the change-at-next-logon option cleared.
-3. Confirm the new timestamp in Entra ID before re-enabling the account.
-4. Confirm MFA, then hand over the password in person.
-5. Investigate how the earlier password was exposed.
+3. Check the new date in Entra ID before you enable the account.
+4. Check MFA methods, and give the password to the user in person.
+5. Look for the reason the password was known.
 
-The order is now in [hybrid credential containment](../incident-response/identity-compromise/README.md#hybrid-credential-containment).
+## Lessons
 
-## Closure
+- A reset is complete when Entra ID shows it.
+- Convert all times to UTC before you build a timeline.
+- Conditional Access *not applied* on a failed sign-in is normal. The sign-in stopped before the policy.
 
-**Verdict:** True positive. Password exposed, access not gained.  
-**Required before closing:** verified cloud password timestamp, no result 0 from unfamiliar sources since the previous password was set, sessions revoked, MFA confirmed.  
-**Recorded state:** root cause confirmed by the administrator and reported to management. The source of the exposed password and formal closure are not in the retained record.
+[Password spray runbook](../incident-response/password-spray-brute-force/README.md) · [Full explanation](https://github.com/karimzaki/microsoft-entra-id/blob/main/hybrid-identity/README.md)
 
-## Lessons learned
-
-- A reset is complete when Entra ID shows it, not when Active Directory accepts it.
-- A blocked sign-in can still reveal an exposed password. Run [correct-password-not-completed](../hunting/password-spray-brute-force/correct-password-not-completed.kql) across the tenant.
-- Forced periodic changes encourage predictable increments. Prefer a banned password list and change on evidence of compromise.
-
-[Password spray runbook](../incident-response/password-spray-brute-force/README.md)
-
-[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

@@ -1,8 +1,8 @@
 # Integrated Security Operations (iSOC)
 
-Runbooks, KQL and anonymized cases for security teams that use Microsoft Defender XDR, Microsoft Sentinel and Entra ID. I built it for my own investigations and keep it as a reference for SOC analysts.
+Runbooks, KQL and practical scenarios for security teams that use Microsoft Defender XDR, Microsoft Sentinel and Entra ID. I keep it as a reference for SOC analysts.
 
-There is no customer data here: no real users, devices, tenant IDs, addresses or evidence. Every input value is a placeholder.
+The scenarios are general examples. There is no customer data here: no real users, devices, tenant IDs, addresses or evidence. Every input value is a placeholder.
 
 **New here?** Open the runbook that matches your alert, follow its steps, and run the KQL linked beside it. Then use the case template to record what you found.
 
@@ -43,7 +43,7 @@ There is no customer data here: no real users, devices, tenant IDs, addresses or
 
 ## Case studies and analyst workflow
 
-- [Anonymized case studies](case-studies/README.md)
+- [SOC scenarios](case-studies/README.md)
 - [Case handling and task ownership SOP](case-management/README.md)
 - [Closure and approval standard](case-management/closure-standard.md)
 - [Case and task templates](case-management/templates.md)

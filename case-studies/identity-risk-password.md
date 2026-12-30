@@ -1,44 +1,44 @@
-# Identity risk following a password change
+# A risk alert after a password change
 
-**Source type:** Anonymized reconstruction from prior identity incident review. Anonymized learning reference; not a copy of the original incident record.
+Entra ID Protection marks a user as risky soon after a password change. The change may be the repair, or it may be part of the attack.
 
-## Observations reported in prior review
+## What you may see
 
-- A risky identity/sign-in event was raised after a password change.
-- The user did not recognize the activity; weak-password selection and hybrid password protection gaps were reported.
-- A question remained about Conditional Access enforcement and a dismissed risk/incident status.
+- A risky user or risky sign-in soon after a password change
+- The user does not recognize the activity
+- Someone wants to dismiss the risk to close the alert
 
-## Triage and working verdict
+## What to check
 
-Risk detection was reported; exact sign-in success, downstream access and final risk disposition remain unverified in the available summary.
-
-## Investigation and task plan (proposed workflow)
-
-| Assigned function | Task | Completion evidence |
+| Question | Where to look | What it tells you |
 |---|---|---|
-| Triage | Record risk alert and identify affected identity in secure case system. | Priority, correlation reference and time window. |
-| Investigator | Review sign-in result, CA, MFA, risk history and downstream activity. | UTC timeline, success/block outcomes, risk classification. |
-| Identity/AD owner | Review password protection and approved credential containment. | Evidence of reset/session response and hybrid control assessment. |
-| SecOps lead | Review disposition and any policy gaps. | Documented decision and follow-up tasks. |
+| Who changed the password? | [Directory changes](../hunting/privilege-password-changes/entra-directory-changes.kql) | The user, an administrator or an unknown session |
+| Did the risky sign-in succeed? | [Interactive](../hunting/identity-compromise/interactive-signins.kql) and [non-interactive](../hunting/identity-compromise/noninteractive-signins.kql) sign-ins | Blocked, stopped at MFA, or successful |
+| Which policy applied? | Conditional Access tab of the sign-in | Whether a risk policy acted |
+| What changed after it? | MFA methods, inbox rules, application consents | Signs that an attacker stayed |
+| In a hybrid company, did the new password reach the cloud? | Password date in Entra ID | An old password may still work. See [this scenario](reset-password-not-synced.md) |
 
-Run the scenario's [investigation queries](../hunting/identity-compromise/README.md) inside the approved environment. No real values or results are stored here.
+## How to decide
 
-## Escalation
+| If you find | Then |
+|---|---|
+| Known user, known device, no other change | Dismiss the risk and write the reason |
+| The password was right, but MFA stopped it | The password is exposed. Reset it |
+| Success from an unknown source | Confirm the user as compromised and start containment |
 
-Identity risk involving privilege, successful suspicious access, or uncertain ongoing activity triggers incident coordinator and identity authority; policy gaps route to posture engineering.
+## What to do
 
-## Evidence gaps
+1. Revoke sessions.
+2. Reset the password. Check that the cloud password date is new.
+3. Review MFA methods with the user.
+4. Remove unknown inbox rules and consents.
+5. Use a banned password list, on-premises too, with Entra Password Protection.
 
-No definitive sign-in result, actor attribution, downstream resource access or authorized dismissal evidence was retained in this summary. Dismissal does not establish benign behavior.
+## Lessons
 
-## Closure decision and accountable roles
+- Dismissing a risk does not make it safe. It only removes the flag.
+- Password strength, sign-in result and policy result are three separate checks.
 
-Investigator submits validated sign-in and downstream-access outcomes. For high-risk or unresolved P3 cases, senior reviewer approval is required; case owner closes only with supported verdict and verified mitigation or risk-owner acceptance as permitted. Otherwise remain active.
+[Identity compromise runbook](../incident-response/identity-compromise/README.md)
 
-The final result of the original case is not recorded here. The list above shows what is needed to close a case like this.
-
-## Lessons learned
-
-Treat password weakness, detection, authentication result, Conditional Access and risk dismissal as separate evidence.
-
-[Runbook](../incident-response/identity-compromise/README.md) · [Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

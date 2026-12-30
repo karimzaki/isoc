@@ -6,8 +6,8 @@ Use the [false-positive runbook](../incident-response/false-positive-and-tuning/
 
 | Rule | Surface | Came from |
 |---|---|---|
-| [failed-logon-pattern](failed-logon-pattern.kql) | Sentinel scheduled rule | [Failed logon noise case](../case-studies/failed-logon-noise.md) |
-| [unapproved-remote-access-tool](unapproved-remote-access-tool.kql) | Defender XDR custom detection | [Unauthorized remote access case](../case-studies/unauthorized-remote-access-tool.md) |
+| [failed-logon-pattern](failed-logon-pattern.kql) | Sentinel scheduled rule | [Failed logon noise](../case-studies/failed-logon-noise.md) |
+| [unapproved-remote-access-tool](unapproved-remote-access-tool.kql) | Defender XDR custom detection | [Unapproved remote access tool](../case-studies/unauthorized-remote-access-tool.md) |
 
 These are candidates, not deployed rules. Record baseline results, approval and rollback before enabling either one.
 

@@ -1,46 +1,44 @@
-# Email delivered after failing authentication
+# The email failed authentication and still arrived
 
-**Source type:** Anonymized reconstruction from a completed investigation. Anonymized learning reference; not a copy of the original incident record.
+SPF, DKIM and DMARC did not pass, but the message is in the inbox. Often nothing is broken: the sender's own policy asks for no action.
 
-## What was reported
+## What you may see
 
-A message from an external domain reached a mailbox although SPF, DKIM and DMARC did not pass.
+- SPF soft fail, no valid DKIM, DMARC fail
+- The sender's DMARC policy is `p=none`
+- A display name or address that looks like a manager in your own company
 
-## Evidence
+## What to check
 
-| Header evidence | Meaning |
+| Question | Where to look | What it tells you |
+|---|---|---|
+| What did the sender ask for? | DMARC record of the sending domain | `p=none` means: take no action |
+| What did Microsoft 365 decide? | `compauth` and the spam verdict in the header | Why it was delivered |
+| Who received it? | [Message delivery](../hunting/phishing-email/message-delivery.kql) | Size of the case |
+| Did anyone click or reply? | [Clicks and remediation](../hunting/phishing-email/click-and-remediation.kql) | Impact |
+| Is it your own domain? | From address and connector | Spoofing of your domain needs a repair on your side |
+
+## How to decide
+
+| If you find | Then |
 |---|---|
-| SPF soft fail, no valid DKIM, DMARC fail | The sender was not authenticated |
-| Sender DMARC policy `p=none` | The domain owner asked receivers to take no DMARC action |
-| Composite authentication soft pass | Microsoft 365 weighed other signals and did not treat it as a failure |
-| Filtering verdict not spam | No other filter acted |
+| A real partner with a bad setup | Tell them what to repair. Do not allow the whole domain |
+| Someone pretends to be your partner | Remove the messages and block the source |
+| Someone pretends to be your own staff | Fix your DMARC and impersonation protection |
 
-## Root cause
+## What to do
 
-The sending domain published a monitoring-only policy. Microsoft 365 behaved as designed. This was a gap in accepted risk, not a platform fault.
+1. Remove the message from all mailboxes.
+2. Keep *Honor DMARC record policy* and spoof intelligence on. The first one acts only when the sender uses `quarantine` or `reject`.
+3. Move your own domain step by step from `p=none` to `quarantine`, then `reject`.
+4. Add managers and finance staff to impersonation protection.
+5. For a risky partner domain, use a mail flow rule that sends failed DMARC to quarantine. Review it regularly.
 
-## Resolution
+## Lessons
 
-1. Search for other messages from the domain and for user interaction.
-2. Add a mail flow rule for the domain that acts on failed DMARC. Start with quarantine, review matches, then move to reject.
-3. Confirm that anti-phishing policies honor the sender's DMARC policy and that spoof intelligence is on.
-4. Ask the sender to fix SPF and DKIM and move toward enforcement.
-
-## Related pattern: executive impersonation
-
-A separate case involved a message using the organization's own domain with an executive's name. SPF hard failed, DKIM was absent, DMARC failed, and the filter marked it as high confidence phishing. It came through a compromised external relay. No internal account was involved. The response was to scope recipients, block the source in the Tenant Allow/Block List, and harden impersonation protection.
-
-## Closure
-
-**Verdict:** Authentication failure explained; delivery was expected behavior.  
-**Required before closing:** recipients scoped, clicks and replies checked, rule matches reviewed.  
-**Recorded state:** findings and required control reported. Rule deployment results are not in the retained record.
-
-## Lessons learned
-
-- Separate three questions: was the sender authenticated, why was it delivered, and did anyone act on it.
+- Ask three questions: who sent it, why was it delivered, and did anyone act on it?
 - Use [failed-authentication-delivered](../hunting/phishing-email/failed-authentication-delivered.kql) to find other domains with the same gap.
 
-[Phishing runbook](../incident-response/phishing-email/README.md) · [DMARC behavior in Microsoft 365](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure)
+[Phishing runbook](../incident-response/phishing-email/README.md) · [SPF, DKIM and DMARC guide](https://github.com/karimzaki/exchangeonline/blob/main/security/spf-dkim-dmarc.md)
 
-[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md)
+[Case workflow](../case-management/README.md) · [Closure standard](../case-management/closure-standard.md) · [All scenarios](README.md)

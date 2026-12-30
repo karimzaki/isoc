@@ -42,7 +42,7 @@ Installer, installation time and session activity established or recorded as evi
 - [DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table)
 - [DeviceEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceevents-table)
 - [IP and URL indicators](https://learn.microsoft.com/en-us/defender-endpoint/indicator-ip-domain)
-- [Anonymized case](../../case-studies/unauthorized-remote-access-tool.md)
+- [Scenario](../../case-studies/unauthorized-remote-access-tool.md)
 
 [General workflow](../README.md) · [Case template](../../reporting/case-template.md)
 

@@ -1,10 +1,12 @@
-# Employee departure: risk-based data protection scenario
+# When an employee leaves: protect data, respect the person
 
-**Source:** A design scenario. It does not describe a real person or a confirmed case. No employee names, dates, group names, customer identifiers, domains or policy exports have been retained.
+Data risk is higher in the weeks before someone leaves. Most people do nothing wrong. This design shows how to look for unusual activity in a fair and approved way, with Insider Risk Management, DLP, Defender XDR and Sentinel.
 
-## Context and objectives
+## Before you start
 
-An approved employment-transition workflow sought to identify unusual data activity and external mail transfers using IRM, DLP, Defender XDR and Sentinel. The prior design discussed scoped departure policies, a mail-flow incident-reporting control and endpoint investigation. Departure status alone is not an incident or evidence of malicious intent. HR and privacy/legal must approve use and scope.
+- HR and privacy or legal approve the use and the scope.
+- The policy starts from an HR signal, not from a manager's request.
+- Leaving the company is not an incident. It is only a reason to look at signals that are already there.
 
 ## Case operating process
 
