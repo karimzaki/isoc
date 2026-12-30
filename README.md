@@ -21,6 +21,14 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 | [Domain controller attacks and suspicious directory replication](incident-response/directory-replication/README.md) | Critical | [KQL](hunting/directory-replication/README.md) |
 | [False positives, benign activity and detection tuning](incident-response/false-positive-and-tuning/README.md) | As assigned | [KQL](hunting/false-positive-and-tuning/README.md) |
 
+## SecOps team design and governance
+
+- [Operating model and functional roles](secops-team/README.md)
+- [Responsibility matrix and delegated decision authority](secops-team/raci-and-authority.md)
+- [Incident lifecycle and escalation](secops-team/escalation-operations.md)
+- [Staffing and capability development](secops-team/staffing-and-roadmap.md)
+- [Service quality and performance measures](secops-team/metrics.md)
+
 ## Operational standards
 
 - [Investigation and evidence handling](incident-response/README.md)
@@ -28,4 +36,4 @@ Private, reusable Microsoft Security investigation library. No customer data, ac
 - [Case reporting template](reporting/case-template.md)
 - [Detection tuning and change control](detections/README.md)
 
-Use read-only hunting first. Containment and production changes require incident lead approval. Keep live evidence in the authorized incident management system, not this repository. All queries are schema-reviewed reference drafts; not tested against live telemetry. Validate data coverage and action values before use. References: [Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/), [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/), [Microsoft security operations](https://learn.microsoft.com/security/operations/).
+Use read-only hunting first. Containment and production changes must remain within documented delegated authority; consult the [decision matrix](secops-team/raci-and-authority.md) and escalate material decisions. Keep live evidence in the authorized incident management system, not this repository. All queries are schema-reviewed reference drafts; not tested against live telemetry. Validate data coverage and action values before use. References: [Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/), [Microsoft Sentinel](https://learn.microsoft.com/azure/sentinel/), [Microsoft security operations](https://learn.microsoft.com/security/operations/).
