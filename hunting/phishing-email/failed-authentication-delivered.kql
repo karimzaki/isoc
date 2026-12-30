@@ -1,0 +1,9 @@
+// failed-authentication-delivered | XDR | EmailEvents
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// Inbound mail delivered although DMARC failed. Expected for legitimate senders with weak records; review sender, volume and display name before acting.
+EmailEvents
+| where Timestamp > ago(7d) and EmailDirection == "Inbound" and DeliveryAction == "Delivered"
+| extend Auth = parse_json(AuthenticationDetails)
+| where tostring(Auth.DMARC) =~ "fail"
+| summarize Messages=dcount(NetworkMessageId), Recipients=dcount(RecipientEmailAddress), Spf=make_set(tostring(Auth.SPF),5), Dkim=make_set(tostring(Auth.DKIM),5), CompAuth=make_set(tostring(Auth.CompAuth),5), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by SenderFromDomain, SenderMailFromDomain, SenderIPv4
+| order by Messages desc

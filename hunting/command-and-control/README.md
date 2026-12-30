@@ -1,6 +1,6 @@
 # Command and control and suspicious outbound connections — investigation queries
 
-Replace placeholders locally and adjust the UTC time window. Run queries individually; outputs contain operational evidence and must not be committed. All queries are draft and unrun.
+Replace placeholders locally and adjust the UTC time window. Run queries individually; outputs contain operational evidence and must not be committed. Queries are parser-checked against the published schema but have not been run on live telemetry.
 
 ## [outbound-device-connections](outbound-device-connections.kql)
 

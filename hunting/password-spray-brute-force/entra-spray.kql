@@ -1,9 +1,9 @@
 // entra-spray | Sentinel | SigninLogs
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
-// Example thresholds are starting points, not production alert thresholds; 50126 is invalid credentials.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// 50126 = invalid credentials. 50053 = Smart Lockout or a sign-in blocked from a malicious IP; counting only 50126 misses a blocked spray. Thresholds are starting points.
 SigninLogs
-| where TimeGenerated > ago(24h) and ResultType == "50126"
+| where TimeGenerated > ago(24h) and ResultType in ("50126","50053")
 | where isnotempty(IPAddress) and isnotempty(UserPrincipalName)
-| summarize Failures=count(), Accounts=dcount(UserPrincipalName), Targets=make_set(UserPrincipalName,50), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by IPAddress, bin(TimeGenerated,15m)
+| summarize Failures=count(), InvalidCredential=countif(ResultType == "50126"), LockedOrBlockedIp=countif(ResultType == "50053"), Accounts=dcount(UserPrincipalName), Targets=make_set(UserPrincipalName,50), Apps=make_set(AppDisplayName,10), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by IPAddress, bin(TimeGenerated,15m)
 | where Accounts >= 10 or Failures >= 30
 | order by Failures desc

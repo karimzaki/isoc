@@ -1,0 +1,32 @@
+// failed-logon-pattern | Sentinel scheduled rule | SecurityEvent
+// Candidate rule. Parser-checked against the published schema; not run on live telemetry. Baseline before enabling.
+// Run every 15 minutes over the last 1 hour. Failures use the last 15 minutes only, so runs do not re-alert on the same events.
+// The 1-hour lookback lets the rule see a success that follows the failures. Do not add bin() to the grouping: it splits a burst and duplicates alerts.
+// Events ingested more than 15 minutes late are missed. Entities: Account = AccountName + AccountDomain, IP = SourceIp, Host = HostName.
+let Window = 15m;
+let BruteForceThreshold = 10;
+let SprayThreshold = 5;
+let AllowedSources = dynamic([]);   // documented relays only, each with owner and expiry
+let Failures = SecurityEvent
+| where TimeGenerated > ago(Window) and EventID == 4625
+| where SubStatus in~ ("0xC000006A","0xC0000064") and LogonType in (3,8,10)
+| where TargetUserName !endswith "$"
+| extend SourceIp = replace_string(IpAddress, "::ffff:", "")
+| where isnotempty(SourceIp) and SourceIp !in ("-","127.0.0.1","::1") and SourceIp !in (AllowedSources);
+let Successes = SecurityEvent
+| where TimeGenerated > ago(1h) and EventID == 4624 and LogonType in (3,8,10)
+| where TargetUserName !endswith "$"
+| extend SourceIp = replace_string(IpAddress, "::ffff:", "")
+| summarize LastSuccess=max(TimeGenerated) by SourceIp, TargetUserName=tolower(TargetUserName);
+let SuccessAfterFailure = Failures
+| summarize FirstFailure=min(TimeGenerated) by SourceIp, TargetUserName=tolower(TargetUserName)
+| join kind=inner Successes on SourceIp, TargetUserName
+| where LastSuccess > FirstFailure
+| summarize SucceededAccounts=make_set(TargetUserName,20) by SourceIp;
+Failures
+| summarize FailCount=count(), DistinctUsers=dcount(TargetUserName), Users=make_set(TargetUserName,50), Domains=make_set(TargetDomainName,5), Workstations=make_set(WorkstationName,20), Hosts=make_set(Computer,20), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by SourceIp
+| extend Pattern = case(DistinctUsers >= SprayThreshold, "PasswordSpray", FailCount >= BruteForceThreshold, "BruteForce", "None")
+| where Pattern != "None"
+| join kind=leftouter SuccessAfterFailure on SourceIp
+| extend AlertSeverity = iff(array_length(SucceededAccounts) > 0, "High", "Medium")
+| project TimeGenerated=LastSeen, FirstSeen, Pattern, AlertSeverity, SourceIp, FailCount, DistinctUsers, Users, SucceededAccounts, Workstations, Hosts, AccountName=tostring(Users[0]), AccountDomain=tostring(Domains[0]), HostName=tostring(Hosts[0])

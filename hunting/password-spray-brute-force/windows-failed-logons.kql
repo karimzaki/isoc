@@ -1,8 +1,8 @@
 // windows-failed-logons | Sentinel | SecurityEvent
-// Draft, read-only, not run. Replace placeholders in secure workspace and adjust incident time window.
-// 4625 failures with relevant substatus; IP may be unavailable or intermediary.
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// 4625 with bad password (0xC000006A) or unknown user (0xC0000064). Computer is the system that logged the event; the source is IpAddress or WorkstationName and may be an intermediary.
 SecurityEvent
 | where TimeGenerated > ago(24h) and EventID == 4625
 | where SubStatus in~ ("0xC000006A","0xC0000064")
-| summarize Failures=count(), Accounts=dcount(Account), Targets=make_set(Account,50), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by IpAddress, Computer, LogonType, bin(TimeGenerated,15m)
+| summarize Failures=count(), Accounts=dcount(TargetAccount), Targets=make_set(TargetAccount,50), Workstations=make_set(WorkstationName,20), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by IpAddress, Computer, LogonType, bin(TimeGenerated,15m)
 | order by Failures desc

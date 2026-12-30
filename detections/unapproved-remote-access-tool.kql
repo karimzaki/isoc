@@ -1,0 +1,8 @@
+// unapproved-remote-access-tool | Defender XDR custom detection | DeviceProcessEvents
+// Candidate rule. Parser-checked against the published schema; not run on live telemetry. Baseline before enabling.
+// Run hourly. MITRE T1219. Returns Timestamp, DeviceId and ReportId for custom detection use.
+// Remove the approved tool from the list, or scope by signed path. Start with alert only; add device isolation after a clean baseline.
+DeviceProcessEvents
+| where Timestamp > ago(1h)
+| where ProcessVersionInfoProductName has_any ("AnyDesk","TeamViewer","RustDesk","ScreenConnect","Splashtop","Atera") or FileName in~ ("AnyDesk.exe","TeamViewer.exe","rustdesk.exe","ScreenConnect.ClientService.exe","AteraAgent.exe")
+| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, AccountSid, FileName, FolderPath, SHA256, ProcessCommandLine, InitiatingProcessFileName

@@ -16,10 +16,26 @@
 |---|---|---|
 | [entra-spray](../../hunting/password-spray-brute-force/entra-spray.kql) | Sentinel | SigninLogs |
 | [windows-failed-logons](../../hunting/password-spray-brute-force/windows-failed-logons.kql) | Sentinel | SecurityEvent |
+| [entra-low-and-slow-spray](../../hunting/password-spray-brute-force/entra-low-and-slow-spray.kql) | Sentinel | SigninLogs |
+| [correct-password-not-completed](../../hunting/password-spray-brute-force/correct-password-not-completed.kql) | Sentinel | SigninLogs |
+| [dc-kerberos-ntlm-failures](../../hunting/password-spray-brute-force/dc-kerberos-ntlm-failures.kql) | Sentinel | SecurityEvent |
+
+## Reading the result code
+
+| Code | Meaning | What it does not prove |
+|---|---|---|
+| 0 | Sign-in succeeded | Which resources were used afterward |
+| 50126 | Invalid username or password | That other attempts also failed |
+| 50053 | Smart Lockout, or sign-in blocked from a malicious IP | That the password is safe; Entra can return it regardless of password validity |
+| 50057 | Account disabled | That on-premises access is disabled |
+| 50074, 50076, 500121 | Strong authentication required or not completed | That the password is safe; the first factor may have passed |
+| 53003 | Blocked by Conditional Access | That the password is safe; Conditional Access runs after the first factor |
+
+Conditional Access showing *not applied* on a failed first factor is expected, not a policy gap by itself. An Entra ID Protection password spray detection fires only after a successful password match, so no detection does not mean no spray.
 
 ## Containment and escalation
 
-Protect affected accounts and restrict confirmed malicious sources; avoid blanket IP or service-account exclusions. Obtain incident lead approval and verify response outcomes.
+Protect affected accounts and restrict confirmed malicious sources; avoid blanket IP or service-account exclusions. Defender for Endpoint indicators accept single IP addresses only; put ranges in the firewall or a Conditional Access named location. If any password was accepted, follow the [hybrid credential containment order](../identity-compromise/README.md#hybrid-credential-containment). Obtain incident lead approval and verify response outcomes.
 
 ## Closure criteria
 
@@ -27,6 +43,9 @@ Account scope, failures and successes evaluated; stale credentials or approved s
 
 ## References
 
+- [Password spray playbook](https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray)
+- [Smart Lockout](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout)
+- [Investigate risk](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk)
 - [SigninLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
 - [SecurityEvent](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent)
 

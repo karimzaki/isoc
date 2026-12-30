@@ -5,7 +5,7 @@
 3. **Evidence:** record source, UTC event timestamp, correlation ID, action result, evidence location and collection limitations in authorized case records only.
 4. **Scope:** run scenario queries, pivot across related accounts, devices, apps and IPs. Validate data availability and retention before interpreting zero hits.
 5. **Containment:** coordinate with incident lead; preserve evidence; record owner, approval and verification of each response action.
-6. **Verdict:** confirmed malicious, benign true positive, false positive/detection error, or undetermined. Record confidence and limitations; do not infer prevention from an alert alone.
+6. **Verdict:** confirmed malicious, benign true positive, false positive/detection error, or undetermined. In the Defender portal these map to *True positive*, *Informational, expected activity*, *False positive*, and *Not set*. Record confidence and limitations; do not infer prevention from an alert alone.
 7. **Closure:** scope and outcomes validated, actions complete or tracked, residual risk accepted, evidence retained, tuning proposed where justified.
 
 ## Runbooks
@@ -23,6 +23,7 @@
 - [Command and control and suspicious outbound connections](command-and-control/README.md)
 - [Business email compromise and mailbox abuse](business-email-compromise/README.md)
 - [Domain controller attacks and suspicious directory replication](directory-replication/README.md)
+- [Unauthorized remote access tools](remote-access-tools/README.md)
 - [False positives, benign activity and detection tuning](false-positive-and-tuning/README.md)
 
 [Reporting template](../reporting/case-template.md)

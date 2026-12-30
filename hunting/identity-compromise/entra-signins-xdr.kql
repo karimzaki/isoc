@@ -1,0 +1,8 @@
+// entra-signins-xdr | XDR | EntraIdSignInEvents
+// Read-only. Parser-checked against the published schema; not run on live telemetry. Replace placeholders in the secure workspace and set the incident time window.
+// Interactive and non-interactive sign-ins without Sentinel. Replaces AADSignInEventsBeta. Requires Entra ID P2. ErrorCode is an integer; 0 is success.
+let target = "<USER_UPN>";
+EntraIdSignInEvents
+| where Timestamp > ago(7d) and AccountUpn =~ target
+| project Timestamp, AccountUpn, Application, ResourceDisplayName, LogonType, ErrorCode, IPAddress, Country, ConditionalAccessStatus, AuthenticationRequirement, RiskLevelDuringSignIn, DeviceName, UserAgent, CorrelationId
+| order by Timestamp asc
